@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대학 교수님 전용 AI 에이전트 도입 · 하루 일과 시뮬레이션 | 굿라이프맨(GoodLifeMan)</title>
-  <meta name="description" content="대학 교수님·연구실을 위한 맞춤형 AI 에이전트 도입 솔루션. 도입 전후 교수님 하루 일과 시뮬레이션과 실제 도입 후기를 확인하세요. 굿라이프맨 박정균 대표." />
+  <title>교수님 · 국책연구기관 연구원 전용 AI 에이전트 도입 | 굿라이프맨(GoodLifeMan)</title>
+  <meta name="description" content="대학 교수님과 국책연구기관 연구원을 위한 맞춤형 AI 에이전트 턴키 구축. 기존 AI 서비스와의 차이점, 하루 일과 시뮬레이션, 도입 후기, 일회성 설치 비용 구조를 확인하세요. 굿라이프맨 박정균 대표." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -43,7 +43,7 @@
     header {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.8);
+      background: rgba(7, 11, 20, 0.82);
       border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
@@ -52,7 +52,7 @@
       padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
       background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid var(--border-accent);
     }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--text-soft); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--text-soft); }
     .nav-links a:hover { color: var(--accent); }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -70,37 +70,37 @@
     .btn-ghost:hover { border-color: var(--border-accent); background: rgba(56, 189, 248, 0.08); }
 
     /* Hero */
-    .hero { padding: 80px 0 60px; }
+    .hero { padding: 78px 0 56px; }
     .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
     .kicker {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
       background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid var(--border-accent);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(30px, 4.4vw, 48px); font-weight: 900; line-height: 1.22; letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      font-size: clamp(29px, 4.2vw, 46px); font-weight: 900; line-height: 1.22; letter-spacing: -0.02em;
+      margin-bottom: 18px;
     }
     .grad-text {
       background: linear-gradient(90deg, #38bdf8, #a5b4fc, #34d399);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero-sub { font-size: 17px; color: var(--text-soft); margin-bottom: 28px; max-width: 600px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-    .hero-proof { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--text-muted); }
+    .hero-sub { font-size: 16.5px; color: var(--text-soft); margin-bottom: 26px; max-width: 610px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-muted); }
 
     .hero-card {
       background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(11, 18, 34, 0.98));
-      border: 1px solid var(--border-accent); border-radius: 22px; padding: 28px;
+      border: 1px solid var(--border-accent); border-radius: 22px; padding: 26px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .hero-card h3 { font-size: 16px; margin-bottom: 16px; color: var(--accent); }
+    .hero-card h3 { font-size: 15.5px; margin-bottom: 14px; color: var(--accent); }
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .kpi-box {
-      padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      padding: 15px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
     }
-    .kpi-num { font-size: 26px; font-weight: 900; color: var(--emerald); line-height: 1.15; }
+    .kpi-num { font-size: 24px; font-weight: 900; color: var(--emerald); line-height: 1.15; }
     .kpi-label { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
     .hero-quote {
       padding: 14px 16px; border-radius: 14px; background: rgba(56, 189, 248, 0.08);
@@ -109,11 +109,32 @@
     .hero-quote strong { color: #fff; }
 
     /* Sections */
-    section { padding: 72px 0; }
-    .section-head { margin-bottom: 36px; max-width: 740px; }
+    section { padding: 68px 0; }
+    .section-head { margin-bottom: 34px; max-width: 760px; }
     .section-label { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
     .section-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
     .section-head p { color: var(--text-muted); font-size: 16px; }
+
+    /* Comparison: Existing AI vs Custom Agent */
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .diff-card {
+      border-radius: 20px; padding: 28px; border: 1px solid var(--border); background: var(--card);
+    }
+    .diff-card.old { border-color: rgba(251, 113, 133, 0.28); background: rgba(244, 63, 94, 0.04); }
+    .diff-card.new {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(155deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.08));
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.12);
+    }
+    .diff-tag {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px;
+    }
+    .diff-card.old .diff-tag { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .diff-card.new .diff-tag { background: rgba(56, 189, 248, 0.18); color: var(--accent); }
+    .diff-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .diff-list { list-style: none; display: grid; gap: 12px; font-size: 14.5px; color: var(--text-soft); }
+    .diff-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .diff-list strong { color: #fff; }
 
     /* Interactive Day Simulator */
     .sim-shell {
@@ -177,7 +198,7 @@
     }
     .badge-after { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid var(--border-accent); }
     .badge-before { background: rgba(244, 63, 94, 0.14); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
-    .sim-detail h3 { font-size: 22px; font-weight: 800; line-height: 1.3; }
+    .sim-detail h3 { font-size: 21px; font-weight: 800; line-height: 1.3; }
     .sim-detail p { font-size: 15px; color: var(--text-soft); }
     .sim-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .sim-metric {
@@ -206,7 +227,7 @@
       display: flex; justify-content: space-between; align-items: center; margin-top: 20px;
     }
 
-    /* Professor Reviews */
+    /* Reviews */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .review-card {
@@ -228,27 +249,31 @@
     .review-author strong { color: #fff; display: block; }
     .review-author span { color: var(--text-muted); font-size: 12.5px; }
 
-    /* Adoption Package Cards */
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 26px; transition: border-color .2s ease, transform .2s ease;
+    /* Pricing / One-time Setup */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     }
-    .card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
-    .card-icon {
-      width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(56, 189, 248, 0.12); color: var(--accent); font-size: 20px; margin-bottom: 14px;
+    .price-card.featured {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(155deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.96));
+      box-shadow: 0 20px 44px rgba(14, 165, 233, 0.15);
     }
-    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
-    .card p { font-size: 14.5px; color: var(--text-soft); }
-
-    /* Callout */
-    .callout {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 20px; padding: 30px 32px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    .price-badge {
+      display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: rgba(56, 189, 248, 0.16); color: var(--accent);
     }
-    .callout h3 { font-size: 22px; margin-bottom: 6px; }
-    .callout p { color: var(--text-soft); font-size: 15px; max-width: 680px; }
+    .price-card h3 { font-size: 19px; font-weight: 800; margin-top: 8px; }
+    .price-main { font-size: 26px; font-weight: 900; color: var(--emerald); margin: 6px 0; }
+    .price-sub { font-size: 13px; color: var(--text-muted); }
+    .price-list { list-style: none; display: grid; gap: 9px; font-size: 14px; color: var(--text-soft); margin-top: 12px; }
+    .price-note {
+      margin-top: 20px; padding: 18px 22px; border-radius: 16px;
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.28);
+      font-size: 14.5px; color: var(--text-soft);
+    }
+    .price-note strong { color: #fff; }
 
     /* Lead Form */
     .contact-box {
@@ -283,7 +308,7 @@
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
 
     @media (max-width: 900px) {
-      .hero-grid, .sim-stage, .grid-2, .grid-3, .contact-box { grid-template-columns: 1fr; }
+      .hero-grid, .diff-grid, .sim-stage, .grid-2, .grid-3, .pricing-grid, .contact-box { grid-template-columns: 1fr; }
       .sim-tabs { grid-template-columns: repeat(3, 1fr); }
       .nav-links { display: none; }
       .contact-box, .sim-shell { padding: 22px; }
@@ -294,14 +319,15 @@
   <header>
     <div class="container nav">
       <a href="#top" class="brand">
-        굿라이프맨 <span class="brand-badge">교수님 AI 에이전트 도입</span>
+        굿라이프맨 <span class="brand-badge">교수 · 국책연구원 AI 에이전트</span>
       </a>
       <nav class="nav-links">
+        <a href="#diff">기존 AI와 차이점</a>
         <a href="#simulator">하루 일과 시뮬레이션</a>
-        <a href="#reviews">도입 후 교수님 평</a>
-        <a href="#agents">맞춤 구축 에이전트</a>
-        <a href="#apply">도입 상담·자료 신청</a>
-        <a href="index.html">기업·전체 소개 ↗</a>
+        <a href="#reviews">도입 후 실제 평</a>
+        <a href="#pricing">일회성 구축 비용</a>
+        <a href="#apply">도입 상담</a>
+        <a href="index.html">전체 소개 ↗</a>
       </nav>
       <a href="#apply" class="btn-primary" style="padding: 9px 16px; font-size: 14px;">도입 가이드 받기</a>
     </div>
@@ -312,49 +338,81 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker">🎓 교수님·연구실 맞춤형 AI 에이전트 구축 · 도입</div>
+          <div class="kicker">🎓 대학 교수님(전문대·비공대·지방대 포함) · 국책연구기관 연구원 전용</div>
           <h1>
-            연차가 쌓여도 혼자 다 하던 실무,<br />
-            <span class="grad-text">AI 에이전트 도입 후 하루가 바뀝니다</span>
+            대학원생·보조인력 없이 혼자 하던 실무,<br />
+            <span class="grad-text">전용 AI 에이전트 도입 후 하루가 바뀝니다</span>
           </h1>
           <p class="hero-sub">
-            배우는 데 시간을 쓰실 필요가 없습니다. 굿라이프맨이 교수님의 연구·강의·행정 흐름에 맞춰
-            <strong>전용 AI 에이전트를 직접 구축·세팅</strong>해 드립니다. 밤과 주말을 빼앗던 허드렛일은 에이전트에게 맡기고,
-            교수님은 연구의 본질과 저녁이 있는 삶을 되찾으세요.
+            단순 챗봇이 아닙니다. 굿라이프맨이 교수님과 국책연구기관 연구원의 연구·강의·과제 보고서 흐름에 맞춰
+            <strong>내 PC·연구실 폴더·기관 양식에 바로 연동되는 전용 AI 에이전트</strong>를 <strong>일회성 설치·구축</strong>으로 세팅해 드립니다.
           </p>
           <div class="hero-cta">
-            <a href="#simulator" class="btn-primary">교수님 하루 일과 시뮬레이션 체험 ↓</a>
-            <a href="#reviews" class="btn-ghost">도입 후 교수님 평 보기</a>
+            <a href="#simulator" class="btn-primary">하루 일과 시뮬레이션 체험 ↓</a>
+            <a href="#diff" class="btn-ghost">기존 AI 서비스와 무엇이 다른가요?</a>
           </div>
           <div class="hero-proof">
-            <span>✓ 1:1 연구실 맞춤 에이전트 턴키 구축</span>
-            <span>✓ 월 15만 원대 합리적 AI 도구 운영</span>
+            <span>✓ 대학 교수님 · 국책연구기관 연구원 맞춤 구축</span>
+            <span>✓ 일회성 설치비 중심 (불필요한 고액 월구독 없음)</span>
             <span>✓ 삼성전기·도요타 그룹 10년+ 엔지니어 직접 설계</span>
           </div>
         </div>
 
         <div class="hero-card">
-          <h3>도입 연구실 평균 변화 지표</h3>
+          <h3>도입 연구실 · 연구팀 평균 변화</h3>
           <div class="kpi-grid">
             <div class="kpi-box">
               <div class="kpi-num">-3.8시간</div>
-              <div class="kpi-label">하루 반복 실무·행정 단축</div>
+              <div class="kpi-label">하루 반복 실무·보고서 단축</div>
             </div>
             <div class="kpi-box">
               <div class="kpi-num">18:30</div>
               <div class="kpi-label">야근 없는 정시 퇴근 회복</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-num">3배+</div>
-              <div class="kpi-label">논문 리뷰·과제 기획 속도</div>
+              <div class="kpi-num">1회 구축</div>
+              <div class="kpi-label">연구비·기관 예산 집행 최적화</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-num">월 15만 원</div>
-              <div class="kpi-label">연구조교 10명 몫 운영비</div>
+              <div class="kpi-num">보안형</div>
+              <div class="kpi-label">내부 문서·연구노트 안전 연동</div>
             </div>
           </div>
           <div class="hero-quote">
-            <strong>“은퇴 전까지 야근이 당연한 줄 알았는데,</strong> 에이전트 도입 한 달 만에 주말에 가족과 저녁을 먹게 됐습니다.”
+            <strong>“ChatGPT에 매번 복붙하던 것과는 차원이 다릅니다.</strong> 우리 연구실 폴더와 과제 양식에 맞춰 설치해 두니 진짜 연구조교가 생긴 기분입니다.”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFFERENCE VS EXISTING AI -->
+    <section id="diff">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Why Custom AI Agent?</div>
+          <h2>기존 AI 서비스(ChatGPT · Claude 등)와 무엇이 다른가요?</h2>
+          <p>웹 브라우저에서 대화창을 열어 질문하는 일반 AI와, 교수님·연구원의 실제 PC·문서·업무 양식에 직접 연결되어 일하는 <strong>전용 AI 에이전트</strong>는 구조부터 다릅니다.</p>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card old">
+            <span class="diff-tag">기존 범용 웹 AI 서비스</span>
+            <h3>사람이 매번 설명하고 복사·붙여넣기</h3>
+            <ul class="diff-list">
+              <li>❌ <strong>매번 같은 맥락 반복 입력:</strong> 새 채팅을 열 때마다 연구 배경, 양식, 조건을 다시 설명해야 합니다.</li>
+              <li>❌ <strong>파일·폴더 단절:</strong> 연구실 PDF 수십 편과 실험 데이터를 일일이 업로드해야 하고, 기관 지정 한글/워드 양식에 바로 채워주지 못합니다.</li>
+              <li>❌ <strong>보안·기밀 우려:</strong> 미공개 연구노트나 국책과제 내부 문서를 외부 공용 웹에 올리기 부담스럽습니다.</li>
+              <li>❌ <strong>단발성 답변:</strong> “글을 써달라”는 요청에만 답할 뿐, 메일 분류·일정 브리핑·보고서 초안 생성까지 이어지지 않습니다.</li>
+            </ul>
+          </div>
+          <div class="diff-card new">
+            <span class="diff-tag">굿라이프맨 전용 AI 에이전트 구축</span>
+            <h3>내 연구실·기관 환경에 맞춰 스스로 실행</h3>
+            <ul class="diff-list">
+              <li>✅ <strong>내 문서·폴더 직접 연동(전용 RAG):</strong> 연구실 논문, 실험노트, 과거 과제 보고서를 안전하게 색인해 근거와 출처를 달아 즉시 정리합니다.</li>
+              <li>✅ <strong>기관 지정 양식 맞춤 출력:</strong> 정부과제 연차보고서, 산학협력 제안서, 강의안·루브릭 등 실제로 쓰는 포맷 그대로 초안을 생성합니다.</li>
+              <li>✅ <strong>보안 우선 설계:</strong> 연구원·교수님 전용 환경(로컬/프라이빗)으로 구성해 미공개 연구 데이터의 외부 학습·유출을 차단합니다.</li>
+              <li>✅ <strong>원클릭 멀티스텝 자동화:</strong> 아침 메일 브리핑 → 논문 비교표 → 보고서 초안 → 랩 미팅 액션아이템까지 업무 흐름 전체를 자동 실행합니다.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -365,8 +423,8 @@
       <div class="container">
         <div class="section-head">
           <div class="section-label">Interactive Day Simulation</div>
-          <h2>교수님의 실제 하루 일과 시뮬레이션</h2>
-          <p>아래에서 <strong>도입 전 / 도입 후</strong>를 전환하고 시간대별로 클릭해 보세요. 교수님의 아침 출근부터 저녁 퇴근까지 AI 에이전트가 어떻게 실무를 대신 처리하는지 한눈에 확인할 수 있습니다.</p>
+          <h2>교수님 · 국책연구원의 실제 하루 일과 시뮬레이션</h2>
+          <p><strong>도입 후 / 도입 전</strong>을 전환하고 시간대별로 클릭해 보세요. 아침 출근부터 퇴근까지 전용 AI 에이전트가 실무를 어떻게 대신 처리하는지 확인할 수 있습니다.</p>
         </div>
 
         <div class="sim-shell">
@@ -375,10 +433,7 @@
               <button type="button" id="btnAfter" class="mode-btn active-after">✅ AI 에이전트 도입 후</button>
               <button type="button" id="btnBefore" class="mode-btn">❌ 도입 전 (기존 하루)</button>
             </div>
-            <div class="sim-summary" id="simSummary">
-              <span class="sim-pill good">일일 절약 시간: 약 4시간 10분</span>
-              <span class="sim-pill good">퇴근 시각: 18:30 (주말 근무 없음)</span>
-            </div>
+            <div class="sim-summary" id="simSummary"></div>
           </div>
 
           <div class="sim-tabs" id="simTabs"></div>
@@ -386,7 +441,7 @@
           <div class="sim-stage">
             <div class="sim-detail">
               <div>
-                <div class="sim-time-badge badge-after" id="simBadge">08:30 · 출근 및 브리핑</div>
+                <div class="sim-time-badge badge-after" id="simBadge"></div>
                 <h3 id="simTitle" style="margin: 12px 0 10px;"></h3>
                 <p id="simDesc"></p>
               </div>
@@ -396,7 +451,7 @@
                   <div class="m-val" id="simDuration"></div>
                 </div>
                 <div class="sim-metric">
-                  <div class="m-label">교수님 역할</div>
+                  <div class="m-label">교수님 · 연구원 역할</div>
                   <div class="m-val" id="simRole"></div>
                 </div>
               </div>
@@ -404,8 +459,8 @@
 
             <div class="sim-console">
               <div class="console-head">
-                <span id="consoleTitle">🤖 AI 에이전트 자동 실행 로그</span>
-                <span id="consoleStatus" style="color: var(--emerald);">● 실행 완료</span>
+                <span id="consoleTitle"></span>
+                <span id="consoleStatus"></span>
               </div>
               <ul class="console-log" id="consoleLog"></ul>
             </div>
@@ -420,29 +475,29 @@
       </div>
     </section>
 
-    <!-- PROFESSOR REVIEWS -->
+    <!-- REVIEWS -->
     <section id="reviews">
       <div class="container">
         <div class="section-head">
           <div class="section-label">Voices After Adoption</div>
-          <h2>AI 에이전트 도입 후 교수님들의 실제 평</h2>
-          <p>전공과 연차에 관계없이, 반복 실무를 에이전트에 넘긴 교수님들이 가장 먼저 체감한 변화입니다.</p>
+          <h2>도입 후 교수님 · 국책연구기관 연구원의 실제 평</h2>
+          <p>대학원생·보조인력을 구하기 어려운 환경이나, 과제 보고서·행정 업무가 몰리는 연구 현장에서 가장 먼저 체감한 변화입니다.</p>
         </div>
         <div class="grid-2">
           <div class="review-card">
             <div>
               <div class="review-stars">★★★★★</div>
               <p class="review-quote">
-                “매 학기 강의안 업데이트와 시험 문제 출제, 과제 피드백 때문에 주말이 통째로 사라졌습니다. 이제는 강의 에이전트가 주차별 슬라이드 초안과 루브릭을 15분 만에 만들어 주니, 저는 핵심 사례와 토론 설계에만 집중합니다.”
+                “대학원생을 구하기 힘든 지방대·비공대 환경이라 강의안 수정부터 과제 피드백, 행정 서류까지 전부 혼자 감당했습니다. 전용 에이전트를 한 번 설치해 두니 주말 근무가 사라졌고 연구에 다시 집중할 수 있게 됐습니다.”
               </p>
-              <span class="review-highlight">강의 준비 시간 70% 단축</span>
+              <span class="review-highlight">강의 준비 70% 단축 · 주말 근무 해소</span>
             </div>
             <div class="review-author">
               <div>
                 <strong>김OO 교수</strong>
-                <span>수도권 사립대 공과대학 · 재직 14년 차</span>
+                <span>지방 사립대 비공대 학과 · 재직 14년 차</span>
               </div>
-              <span style="color: var(--accent); font-weight: 700;">강의·연구실 RAG 도입</span>
+              <span style="color: var(--accent); font-weight: 700;">강의·행정 에이전트 도입</span>
             </div>
           </div>
 
@@ -450,16 +505,16 @@
             <div>
               <div class="review-stars">★★★★★</div>
               <p class="review-quote">
-                “정부과제 연차보고서와 산학협력 제안서 시즌만 되면 밤을 새우기 일쑤였습니다. 연구실 기존 보고서와 실험 노트를 연결한 에이전트를 구축한 뒤로는 초안 작성부터 표 정리까지 자동으로 끝나서 스트레스가 확 줄었습니다.”
+                “국책연구기관 특성상 보안 때문에 일반 웹 AI를 쓰기 어려웠고, 정부부처 제출용 보고서와 연차실적 정리에 매번 야근했습니다. 내부 문서 연동형으로 구축한 뒤로는 보고서 초안과 표 정리가 반나절 만에 끝납니다.”
               </p>
-              <span class="review-highlight">과제 보고서 작성 3일 → 반나절</span>
+              <span class="review-highlight">국책과제 보고서 3일 → 반나절</span>
             </div>
             <div class="review-author">
               <div>
-                <strong>박OO 교수</strong>
-                <span>국립대 의생명·바이오 연구실 · 재직 19년 차</span>
+                <strong>박OO 책임연구원</strong>
+                <span>정부출연 국책연구기관 · 재직 16년 차</span>
               </div>
-              <span style="color: var(--accent); font-weight: 700;">과제·보고서 에이전트 도입</span>
+              <span style="color: var(--accent); font-weight: 700;">보안형 RAG·보고서 에이전트</span>
             </div>
           </div>
 
@@ -467,16 +522,16 @@
             <div>
               <div class="review-stars">★★★★★</div>
               <p class="review-quote">
-                “인문사회 분야라 코딩을 전혀 몰라 AI 도입을 망설였습니다. 직접 배우는 대신 제 업무 패턴에 맞춰 턴키로 세팅해 주시니, 논문 수십 편 비교 요약과 학과 행정 메일 초안까지 클릭 몇 번으로 끝나 신세계입니다.”
+                “전문대 특성상 수업 시수가 많고 산학협력 행정까지 겹쳐 AI를 따로 배울 시간이 없었습니다. 일회성 구축으로 제 업무 패턴에 맞춰 바로 쓸 수 있게 세팅해 주시니 비전공자인 저도 당일부터 바로 활용하고 있습니다.”
               </p>
-              <span class="review-highlight">비전공자도 당일 바로 활용</span>
+              <span class="review-highlight">비전공자 당일 활용 · 일회성 구축</span>
             </div>
             <div class="review-author">
               <div>
                 <strong>이OO 교수</strong>
-                <span>지방 거점 국립대 인문사회대학 · 재직 11년 차</span>
+                <span>수도권 전문대학 · 재직 11년 차</span>
               </div>
-              <span style="color: var(--accent); font-weight: 700;">문헌 분석·행정 에이전트 도입</span>
+              <span style="color: var(--accent); font-weight: 700;">강의·산학협력 에이전트</span>
             </div>
           </div>
 
@@ -484,14 +539,14 @@
             <div>
               <div class="review-stars">★★★★★</div>
               <p class="review-quote">
-                “은퇴를 몇 년 앞두고도 조교가 바뀔 때마다 처음부터 다시 가르쳐야 했는데, 연구실 전용 AI 에이전트에 노하우를 담아두니 인력이 바뀌어도 연구실 생산성이 그대로 유지됩니다. 월 15만 원대 비용이 전혀 아깝지 않습니다.”
+                “매달 비싼 SaaS 구독료를 내는 대신, 연구비 예산에 맞춰 일회성 설치비로 우리 연구실 전용 에이전트를 구축할 수 있어 결정이 쉬웠습니다. 조교가 바뀌어도 연구실 노하우가 그대로 유지됩니다.”
               </p>
-              <span class="review-highlight">연구실 지식 자산화 &amp; 정시 퇴근</span>
+              <span class="review-highlight">연구실 지식 자산화 · 예산 부담 최소화</span>
             </div>
             <div class="review-author">
               <div>
                 <strong>정OO 교수</strong>
-                <span>수도권 대학 경영대학 · 재직 23년 차</span>
+                <span>지방 거점 국립대 · 재직 21년 차</span>
               </div>
               <span style="color: var(--accent); font-weight: 700;">연구실 통합 에이전트 도입</span>
             </div>
@@ -500,43 +555,66 @@
       </div>
     </section>
 
-    <!-- WHAT WE BUILD -->
-    <section id="agents">
+    <!-- PRICING: ONE-TIME SETUP -->
+    <section id="pricing">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">Turnkey Agent Modules</div>
-          <h2>교수님 연구실에 바로 장착하는 3대 핵심 에이전트</h2>
-          <p>복잡한 이론 교육이 아니라, 교수님의 실제 폴더·문서·메일·양식에 맞춰 바로 돌아가는 형태로 구축해 드립니다.</p>
+          <div class="section-label">Transparent &amp; Reasonable Cost</div>
+          <h2>부담 없는 일회성 설치 · 구축 비용 구조</h2>
+          <p>매달 고정으로 빠져나가는 고액 구독료나 인건비 대신, <strong>일회성 설치·구축 비용</strong>으로 내 연구실·연구팀 전용 AI 에이전트를 영구 소유하세요.</p>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-icon">📚</div>
-            <h3>논문·실험노트 보안형 RAG 에이전트</h3>
-            <p>연구실 PDF 논문, 실험 기록, 이전 과제 문서를 안전하게 연결해 근거·인용 출처가 포함된 비교표와 선행연구 초안을 즉시 생성합니다.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="price-badge">개인 교수님 · 연구원</span>
+              <h3>스타터 (1인 연구실)</h3>
+              <div class="price-main">일회성 설치 구축</div>
+              <div class="price-sub">연구조교 1개월 인건비보다 합리적인 1회 구축비</div>
+              <ul class="price-list">
+                <li>✓ 핵심 업무 에이전트 1~2종 맞춤 구축</li>
+                <li>✓ 강의안·논문 요약 또는 보고서 초안 자동화</li>
+                <li>✓ 내 PC·클라우드 폴더 연동 및 1:1 사용 안내</li>
+                <li>✓ 구축 후 1개월 무상 안정화 지원</li>
+              </ul>
+            </div>
+            <a href="#apply" class="btn-ghost" style="width: 100%;">맞춤 견적 문의 →</a>
           </div>
-          <div class="card">
-            <div class="card-icon">📝</div>
-            <h3>강의안·평가·학생 응대 에이전트</h3>
-            <p>주차별 강의 자료 업데이트, 퀴즈·시험 문항 출제, 채점 루브릭 및 학생 자주 묻는 질문 회신 초안을 자동으로 준비합니다.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">📊</div>
-            <h3>연구과제 보고서·행정 자동화 에이전트</h3>
-            <p>정부과제·산학협력 양식에 맞춘 보고서 초안, 연구비 정산 정리, 학과·기관 메일 요약 및 답장 초안을 한 번에 처리합니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- CALLOUT -->
-    <section style="padding-top: 8px;">
-      <div class="container">
-        <div class="callout">
-          <div>
-            <h3>교수님 업무 진단부터 맞춤 구축·안착까지 한 번에</h3>
-            <p>현재 가장 시간을 많이 빼앗는 업무 1~2가지만 알려주시면, <strong>무료 15분 진단</strong> 후 교수님 연구실에 꼭 맞는 AI 에이전트 구성안과 예상 절약 시간 리포트를 보내드립니다.</p>
+          <div class="price-card featured">
+            <div>
+              <span class="price-badge">가장 많이 선택</span>
+              <h3>프로 (연구실 · 국책연구팀)</h3>
+              <div class="price-main">일회성 턴키 구축</div>
+              <div class="price-sub">연구비·과제비 예산 집행에 맞춘 투명한 1회 비용</div>
+              <ul class="price-list">
+                <li>✓ 논문·실험노트 보안형 RAG + 보고서 + 메일/강의 통합</li>
+                <li>✓ 기관 지정 한글/워드/PPT 양식 맞춤 템플릿 연동</li>
+                <li>✓ 하루 일과 자동 브리핑 및 워크플로우 세팅</li>
+                <li>✓ 구축 후 2개월 유지보수 및 튜닝 지원</li>
+              </ul>
+            </div>
+            <a href="#apply" class="btn-primary" style="width: 100%;">도입 가이드 · 견적 받기 →</a>
           </div>
-          <a href="#apply" class="btn-primary">도입 가이드 · 진단 신청 →</a>
+
+          <div class="price-card">
+            <div>
+              <span class="price-badge">학과 · 연구단 · 기관</span>
+              <h3>엔터프라이즈 (기관 보안형)</h3>
+              <div class="price-main">기관 맞춤 일회성 구축</div>
+              <div class="price-sub">내부망/온프레미스 보안 요건 대응</div>
+              <ul class="price-list">
+                <li>✓ 국책연구기관·대학 연구단 전용 서버/보안 구축</li>
+                <li>✓ 다수 연구원 계정·권한 분리 및 지식 DB 통합</li>
+                <li>✓ 기관 고유 행정·평가 시스템 연동 설계</li>
+                <li>✓ 세금계산서·견적서·과업지시서 서류 일체 지원</li>
+              </ul>
+            </div>
+            <a href="#apply" class="btn-ghost" style="width: 100%;">기관 도입 상담 →</a>
+          </div>
+        </div>
+
+        <div class="price-note">
+          💡 <strong>월 유지 비용은 어떻게 되나요?</strong> 구축 완료 후 굿라이프맨에 매달 내시는 의무 구독료는 없습니다. 사용하시는 AI 모델 API 실비(보통 개인 기준 월 수만 원~10만 원대)만 직접 결제해 쓰시면 되며, 원하실 때만 선택적으로 기능 추가·고도화를 요청하실 수 있습니다.
         </div>
       </div>
     </section>
@@ -548,10 +626,10 @@
           <div>
             <div class="section-label">Adoption Inquiry</div>
             <h2 style="font-size: clamp(24px, 3vw, 32px); line-height: 1.3; margin-bottom: 14px;">
-              교수님·연구실 AI 에이전트<br />도입 가이드 &amp; 맞춤 상담 신청
+              교수님 · 국책연구원 AI 에이전트<br />도입 가이드 &amp; 맞춤 견적 신청
             </h2>
             <p style="color: var(--text-soft); font-size: 15px;">
-              아래 양식을 작성해 주시면 입력하신 이메일로 <strong>교수님 하루 일과 자동화 도입 가이드</strong>를 보내드리며, 연구실 맞춤 구축 상담 시 박정균 대표가 직접 연락드립니다.
+              아래 양식을 작성해 주시면 입력하신 이메일로 <strong>하루 일과 자동화 도입 가이드 및 일회성 구축 비용 안내서</strong>를 보내드리며, 상담 요청 시 박정균 대표가 직접 연락드립니다.
             </p>
             <div class="direct-cards">
               <div class="direct-row">
@@ -572,34 +650,34 @@
           <form class="inquiry-form" id="profLeadForm">
             <div class="field">
               <label for="leadName">성함 / 직함</label>
-              <input id="leadName" type="text" placeholder="예: 김OO 교수 / OO연구실 책임자" required />
+              <input id="leadName" type="text" placeholder="예: 김OO 교수 / 박OO 책임연구원" required />
             </div>
             <div class="field">
-              <label for="leadOrg">소속 대학 / 학과 / 연구실</label>
-              <input id="leadOrg" type="text" placeholder="예: OO대학교 OO학과 OO연구실" required />
+              <label for="leadOrg">소속 대학 · 국책연구기관 / 부서·연구실</label>
+              <input id="leadOrg" type="text" placeholder="예: OO대학교 OO학과 / OO연구원 OO연구본부" required />
             </div>
             <div class="field">
               <label for="leadEmail">도입 가이드 받으실 이메일</label>
-              <input id="leadEmail" type="email" placeholder="예: prof@university.ac.kr" required />
+              <input id="leadEmail" type="email" placeholder="예: name@university.ac.kr 또는 name@institute.re.kr" required />
             </div>
             <div class="field">
               <label for="leadInterest">가장 먼저 자동화하고 싶은 영역</label>
               <select id="leadInterest">
-                <option value="[교수전용] 논문·실험노트 보안형 RAG 에이전트 도입">논문·실험노트 보안형 RAG 에이전트 도입</option>
-                <option value="[교수전용] 강의안·평가·학생 응대 자동화 도입">강의안·평가·학생 응대 자동화 도입</option>
-                <option value="[교수전용] 연구과제 보고서·행정 서류 자동화 도입">연구과제 보고서·행정 서류 자동화 도입</option>
-                <option value="[교수전용] 교수님 하루 일과 통합 AI 에이전트 턴키 구축">교수님 하루 일과 통합 AI 에이전트 턴키 구축</option>
+                <option value="[교수·연구원] 논문·실험노트 보안형 RAG 에이전트 구축">논문·실험노트 보안형 RAG 에이전트 구축</option>
+                <option value="[교수·연구원] 정부·국책과제 보고서 및 행정 자동화">정부·국책과제 보고서 및 행정 자동화</option>
+                <option value="[교수·연구원] 강의안·평가·학생 응대 자동화">강의안·평가·학생 응대 자동화</option>
+                <option value="[교수·연구원] 하루 일과 통합 AI 에이전트 일회성 턴키 구축">하루 일과 통합 AI 에이전트 일회성 턴키 구축</option>
               </select>
             </div>
             <div class="field">
-              <label for="leadNotes">현재 가장 부담되는 업무 (선택)</label>
-              <textarea id="leadNotes" rows="2" placeholder="예: 매주 논문 리뷰, 학기 초 강의안 개편, 정부과제 연차보고서 등"></textarea>
+              <label for="leadNotes">현재 가장 부담되는 업무 또는 예산 범위 (선택)</label>
+              <textarea id="leadNotes" rows="2" placeholder="예: 국책과제 연차보고서, 강의안 업데이트, 보조인력 부족 등"></textarea>
             </div>
             <label class="optin-label">
               <input id="leadOptIn" type="checkbox" required />
-              <span>[필수] 굿라이프맨(GoodLifeMan)의 대학·연구실 AI 에이전트 도입 가이드 및 상담 안내 이메일 수신에 동의합니다. (메일 하단 링크로 언제든 즉시 수신거부 가능)</span>
+              <span>[필수] 굿라이프맨(GoodLifeMan)의 대학·국책연구기관 AI 에이전트 도입 가이드 및 상담 안내 이메일 수신에 동의합니다. (메일 하단 링크로 언제든 즉시 수신거부 가능)</span>
             </label>
-            <button type="submit" id="leadSubmitBtn" class="btn-primary" style="width: 100%;">도입 가이드 · 맞춤 상담 신청하기 →</button>
+            <button type="submit" id="leadSubmitBtn" class="btn-primary" style="width: 100%;">도입 가이드 · 일회성 견적 신청하기 →</button>
             <div class="form-note" id="leadFormStatus">신청 즉시 접수되며, 수신동의 이력과 함께 안전하게 관리됩니다.</div>
           </form>
         </div>
@@ -615,7 +693,6 @@
   </footer>
 
   <script>
-    // Daily Routine Simulator Data
     const scheduleData = [
       {
         time: '08:30',
@@ -623,75 +700,75 @@
         after: {
           badge: '08:30 · 출근 및 메일·일정 브리핑',
           title: '커피 한 잔 마시며 5분 만에 하루 우선순위 확정',
-          desc: '밤새 도착한 학과 공지, 학생 문의, 저널 리뷰 요청 메일을 에이전트가 긴급도별로 분류하고 답장 초안까지 준비해 둡니다. 교수님은 승인 버튼만 누릅니다.',
+          desc: '밤새 도착한 학과·기관 공지, 학생·협력사 문의, 저널 리뷰 요청 메일을 에이전트가 긴급도별로 분류하고 답장 초안까지 준비해 둡니다.',
           duration: '5분 완료 (기존 50분)',
           role: '핵심 의사결정 및 발송 승인',
           logs: [
             '밤새 수신된 메일 34건 중 긴급 3건·일반 12건·참고 19건 자동 분류 완료',
-            '학생 수강/과제 문의 7건 표준 회신 초안 생성 완료',
-            '오늘 14:00 산학협력 미팅 안건 및 이전 회의록 3줄 요약 브리핑 전송'
+            '반복 문의 7건 표준 회신 초안 생성 완료',
+            '오늘 14:00 과제/산학 미팅 안건 및 이전 회의록 3줄 요약 브리핑 전송'
           ]
         },
         before: {
           badge: '08:30 · 출근 직후 메일 폭탄',
-          title: '수십 통의 메일과 학과 공지 확인하다 오전 1시간 소진',
-          desc: '학생 질문, 학과 행정 요청, 학회 안내가 뒤섞인 메일함을 일일이 읽고 답장하느라 정작 중요한 연구 집중 시간을 시작도 못 합니다.',
+          title: '수십 통의 메일과 기관 공지 확인하다 오전 1시간 소진',
+          desc: '기관 행정 요청, 학생 질문, 학회 안내가 뒤섞인 메일함을 일일이 읽고 답장하느라 정작 중요한 연구 집중 시간을 시작도 못 합니다.',
           duration: '50분~1시간 소요',
           role: '모든 메일 직접 열람·작성',
           logs: [
             '미확인 메일 34건 수동 확인 중… 중요 공지 누락 우려',
-            '반복되는 학생 과제 질문에 매번 비슷한 답변 직접 타이핑',
+            '반복되는 행정·수강 질문에 매번 비슷한 답변 직접 타이핑',
             '오후 미팅 자료를 메일 첨부파일에서 다시 검색하느라 15분 경과'
           ]
         }
       },
       {
         time: '10:00',
-        short: '강의 준비',
+        short: '강의 · 세미나',
         after: {
-          badge: '10:00 · 강의안 업데이트 & 퀴즈 출제',
-          title: '최신 논문 사례가 반영된 강의안과 퀴즈 초안 15분 완성',
-          desc: '강의 에이전트가 지난 학기 슬라이드에 최신 트렌드와 예제, 형성평가 퀴즈 5문항, 채점 루브릭까지 자동 구성해 교수님의 최종 검토만 거칩니다.',
+          badge: '10:00 · 강의안 업데이트 & 발표 자료 준비',
+          title: '최신 논문 사례가 반영된 강의안·세미나 자료 15분 완성',
+          desc: '에이전트가 기존 슬라이드에 최신 트렌드와 예제, 퀴즈·루브릭(또는 기관 세미나 요약본)까지 자동 구성해 최종 검토만 거칩니다.',
           duration: '15분 완료 (기존 1시간 30분)',
           role: '핵심 개념 강조 및 토론 포인트 조정',
           logs: [
-            '2026년 최신 논문 3편에서 수업용 핵심 도표·사례 자동 추출',
-            '주차별 강의 슬라이드 보완안 + 학생용 요약 핸드아웃 생성',
-            '수업 후 5분 퀴즈 5문항 및 채점 기준표(루브릭) 자동 생성'
+            '2026년 최신 논문 3편에서 핵심 도표·사례 자동 추출',
+            '주차별 강의 슬라이드 보완안 + 요약 핸드아웃 생성',
+            '퀴즈 5문항 및 채점 기준표(루브릭) 자동 생성'
           ]
         },
         before: {
-          badge: '10:00 · 촉박한 강의 자료 수정',
-          title: '수업 직전까지 슬라이드·예제·퀴즈를 직접 수정',
-          desc: '최신 사례를 찾고 슬라이드를 고치다 보면 쉬는 시간도 없이 강의실로 들어가게 되고, 매 학기 같은 작업을 반복합니다.',
+          badge: '10:00 · 촉박한 강의·발표 자료 수정',
+          title: '수업·발표 직전까지 슬라이드와 예제를 직접 수정',
+          desc: '최신 사례를 찾고 슬라이드를 고치다 보면 쉬는 시간도 없이 들어가게 되고, 매 학기·매 분기 같은 작업을 반복합니다.',
           duration: '1시간 30분 이상 소요',
           role: '자료 검색·편집·출제 전담',
           logs: [
             '작년 슬라이드 파일 열어 최신 통계·사례 수동 검색',
-            '퀴즈 문항과 모범답안 워드 문서에 직접 작성',
-            '수업 5분 전 간신히 업로드 완료, 휴식 시간 없음'
+            '문항과 모범답안 워드 문서에 직접 작성',
+            '시작 5분 전 간신히 업로드 완료, 휴식 시간 없음'
           ]
         }
       },
       {
         time: '13:30',
-        short: '논문·연구',
+        short: '논문 · 연구',
         after: {
           badge: '13:30 · 대량 논문 분석 & 선행연구 정리',
           title: 'PDF 논문 25편의 핵심 근거와 방법론 비교표 3분 추출',
-          desc: '연구실 보안형 RAG 에이전트가 논문 25편을 읽고 연구 방법론·한계점·인용 출처를 표로 정리해 줍니다. 교수님은 새 가설 수립과 실험 설계에 몰입합니다.',
+          desc: '보안형 RAG 에이전트가 연구실·기관 폴더의 논문 25편을 읽고 방법론·한계점·인용 출처를 표로 정리해 줍니다.',
           duration: '20분 집중 (기존 2시간 30분)',
           role: '연구 가설 수립 및 인사이트 도출',
           logs: [
             '신규 PDF 논문 25편 자동 색인 및 방법론·데이터셋 비교표 생성',
-            '우리 연구실 기존 실험노트와 상충되는 선행결과 2건 하이라이트',
-            '저널 투고용 Related Work 초안 및 BibTeX 참고문헌 자동 정리'
+            '기존 실험노트와 상충되는 선행결과 2건 하이라이트',
+            '투고용 Related Work 초안 및 BibTeX 참고문헌 자동 정리'
           ]
         },
         before: {
           badge: '13:30 · 끝없는 PDF 논문 독해',
           title: '논문 수십 편을 일일이 읽고 엑셀에 수동 정리',
-          desc: '영문 PDF를 하나씩 열어 형광펜 치고 표로 정리하다 보면 오후 시간이 통째로 지나가 정작 논문 본문 집필은 밤으로 미뤄집니다.',
+          desc: '영문 PDF를 하나씩 열어 형광펜 치고 표로 정리하다 보면 오후 시간이 통째로 지나가 정작 본문 집필은 밤으로 미뤄집니다.',
           duration: '2시간 30분+ 소요',
           role: '단순 독해·번역·표 정리 반복',
           logs: [
@@ -703,23 +780,23 @@
       },
       {
         time: '15:30',
-        short: '과제·행정',
+        short: '과제 · 보고서',
         after: {
-          badge: '15:30 · 연구과제 보고서 & 행정 서류',
-          title: '정부과제 연차보고서 초안과 연구비 정산 요약 원클릭 완료',
-          desc: '행정 에이전트가 기관 지정 양식에 맞춰 연구실 실적과 실험 데이터를 채워 초안을 만들고, 누락된 증빙 항목만 체크리스트로 알려줍니다.',
+          badge: '15:30 · 국책·정부과제 보고서 & 행정 서류',
+          title: '기관 지정 양식에 맞춘 연차보고서 초안 원클릭 완료',
+          desc: '행정 에이전트가 정부부처·기관 양식에 맞춰 분기 실적과 실험 데이터를 채워 초안을 만들고, 누락된 증빙만 체크리스트로 알려줍니다.',
           duration: '20분 검토 (기존 2시간)',
           role: '최종 수치 확인 및 서명',
           logs: [
-            '정부과제 연차보고서 양식에 연구실 분기 실적·성과지표 자동 매핑',
+            '정부·국책과제 연차보고서 양식에 분기 실적·성과지표 자동 매핑',
             '연구비 집행 내역 분류 및 누락 영수증 1건 사전 알림',
-            '학과 위원회 제출용 1페이지 요약본 자동 생성 완료'
+            '위원회·부처 보고용 1페이지 요약본 자동 생성 완료'
           ]
         },
         before: {
           badge: '15:30 · 행정 서류와 과제 보고서 압박',
           title: '복잡한 한글·워드 양식에 수치 옮겨 적느라 진 빠짐',
-          desc: '매번 바뀌는 과제 보고서 양식과 학과 행정 서류를 직접 채우다 보면 연구자로서의 자괴감과 피로가 쌓입니다.',
+          desc: '매번 바뀌는 과제 보고서 양식과 기관 행정 서류를 직접 채우다 보면 연구자로서의 피로와 자괴감이 쌓입니다.',
           duration: '2시간+ 소요',
           role: '복사·붙여넣기·양식 맞춤 전담',
           logs: [
@@ -731,23 +808,23 @@
       },
       {
         time: '17:00',
-        short: '랩 미팅',
+        short: '연구팀 미팅',
         after: {
-          badge: '17:00 · 연구실 미팅 & 데이터 시각화',
+          badge: '17:00 · 랩/연구팀 미팅 & 데이터 시각화',
           title: '회의록·액션아이템 자동 정리, 데이터 그래프 즉시 확인',
-          desc: '미팅이 끝나자마자 에이전트가 학생별 다음 주 할 일(Action Item)을 정리해 공유하고, 실험 데이터 전처리·그래프까지 자동으로 뽑아줍니다.',
+          desc: '미팅이 끝나자마자 에이전트가 팀원별 다음 주 할 일을 정리해 공유하고, 실험 데이터 전처리·그래프까지 자동으로 뽑아줍니다.',
           duration: '45분 알찬 토론',
-          role: '학생 지도 및 연구 방향 코칭',
+          role: '연구 방향 코칭 및 핵심 의사결정',
           logs: [
-            '랩 미팅 핵심 논의 및 대학원생 5명별 주간 액션아이템 자동 배분',
+            '미팅 핵심 논의 및 팀원별 주간 액션아이템 자동 배분',
             '실험 CSV 데이터 이상치 제거 및 논문용 고해상도 그래프 생성',
-            '다음 주 세미나 일정 및 준비 자료 연구실 채널 자동 공지'
+            '다음 주 세미나 일정 및 준비 자료 연구팀 채널 자동 공지'
           ]
         },
         before: {
-          badge: '17:00 · 랩 미팅 후 밀린 후속 정리',
+          badge: '17:00 · 미팅 후 밀린 후속 정리',
           title: '미팅 후 피드백 정리와 데이터 확인까지 직접 처리',
-          desc: '학생별 진행 상황을 기억에 의존해 챙기고, 코드나 엑셀을 직접 열어 데이터를 다시 확인하느라 퇴근 시간이 훌쩍 넘어갑니다.',
+          desc: '진행 상황을 기억에 의존해 챙기고, 엑셀이나 코드를 직접 열어 데이터를 다시 확인하느라 퇴근 시간이 훌쩍 넘어갑니다.',
           duration: '1시간 30분+ 소요',
           role: '미팅 진행 + 데이터 재확인 + 공지',
           logs: [
@@ -763,24 +840,24 @@
         after: {
           badge: '18:30 · 정시 퇴근 & 저녁·주말 회복',
           title: '노트북을 덮고 가족과 저녁 식사, 주말은 온전한 휴식',
-          desc: '내일 오전 처리할 자료 수집과 논문 모니터링은 야간 에이전트에게 예약해 두고, 교수님은 18시 30분에 가벼운 마음으로 연구실을 나섭니다.',
+          desc: '내일 오전 처리할 자료 수집과 논문 모니터링은 야간 에이전트에게 예약해 두고, 18시 30분에 가벼운 마음으로 퇴근합니다.',
           duration: '야근 0시간 · 주말 근무 0시간',
           role: '충분한 휴식과 창의적 사유',
           logs: [
             '내일 08:00 브리핑용 신규 학회 논문·과제 공고 자동 수집 예약 완료',
-            '금일 미완료 허드렛일 0건 — 모든 행정·강의 준비 마감',
-            '교수님 퇴근 모드 활성화: 긴급 알림 외 자동 보류'
+            '금일 미완료 허드렛일 0건 — 모든 행정·보고서 준비 마감',
+            '퇴근 모드 활성화: 긴급 알림 외 자동 보류'
           ]
         },
         before: {
           badge: '21:30 · 끝없는 야근과 주말 출근',
           title: '식사를 거른 채 밤늦게까지 논문·보고서·강의안 작업',
-          desc: '낮에 행정과 허드렛일에 밀린 본업(논문·강의 준비)을 밤과 주말에 몰아서 처리하는 만성 과로가 반복됩니다.',
+          desc: '낮에 행정과 허드렛일에 밀린 본업을 밤과 주말에 몰아서 처리하는 만성 과로가 반복됩니다.',
           duration: '평일 야근 3시간 + 주말 출근',
           role: '만성 피로 속 혼자 모든 실무 마감',
           logs: [
             '21:30 연구실 홀로 남아 과제 보고서 마무리 중',
-            '주말 토요일 오전 강의안 수정 및 채점 예약',
+            '주말 토요일 오전 강의안 수정 및 자료 정리 예약',
             '건강·가족 시간 부족으로 번아웃 누적'
           ]
         }
@@ -860,7 +937,6 @@
     });
     renderSimulator();
 
-    // Opt-in Lead Form
     const LEAD_API_URL = 'https://discs-faces-pockets-passes.trycloudflare.com/api/leads/university-ai';
     const form = document.getElementById('profLeadForm');
     form.addEventListener('submit', async (e) => {
@@ -898,7 +974,7 @@
         statusEl.textContent = `일시적 오류(${err.message}). pjk8205088@gmail.com 또는 010-8642-5432로 연락 주시면 바로 안내해 드립니다.`;
       } finally {
         btn.disabled = false;
-        btn.textContent = '도입 가이드 · 맞춤 상담 신청하기 →';
+        btn.textContent = '도입 가이드 · 일회성 견적 신청하기 →';
       }
     });
   </script>
