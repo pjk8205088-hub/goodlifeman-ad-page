@@ -772,6 +772,68 @@
       </div>
     </section>
 
+    <section id="university-ai">
+      <div class="container">
+        <div class="contact-box" style="border: 1px solid rgba(56, 189, 248, 0.35);">
+          <div class="contact-info">
+            <div class="section-label">University &amp; Lab AI Guide</div>
+            <h2>대학·연구실 AI 도입 실전 가이드<br />무료 자료 신청 (이메일 자동 발송)</h2>
+            <p>
+              논문·실험노트 보안형 RAG 구축, 연구 데이터 전처리 자동화, 산학협력·정부과제 MVP 고속 개발 사례를 정리한 자료를 이메일로 바로 보내드립니다.
+            </p>
+            <div class="direct-cards">
+              <div class="direct-row">
+                <div>
+                  <div class="label">포함 내용</div>
+                  <div class="value">연구실 폐쇄망 RAG · 데이터 자동화 · 산학 MVP 구축 가이드</div>
+                </div>
+              </div>
+              <div class="direct-row">
+                <div>
+                  <div class="label">발송 방식</div>
+                  <div class="value">수신동의(Opt-in) 신청 시 입력하신 이메일로 즉시 발송 (언제든 1클릭 수신거부)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="uniLeadForm">
+            <div class="field">
+              <label for="leadName">성함 / 직함</label>
+              <input id="leadName" type="text" placeholder="예: 김OO 교수 / 이OO 연구원" required />
+            </div>
+            <div class="field">
+              <label for="leadOrg">소속 대학 / 학과 / 연구실</label>
+              <input id="leadOrg" type="text" placeholder="예: OO대학교 컴퓨터공학과 AI연구실" required />
+            </div>
+            <div class="field">
+              <label for="leadEmail">자료 받으실 이메일</label>
+              <input id="leadEmail" type="email" placeholder="예: lab@university.ac.kr" required />
+            </div>
+            <div class="field">
+              <label for="leadInterest">관심 주제</label>
+              <select id="leadInterest">
+                <option value="연구실 전용 논문·문서 RAG 시스템">연구실 전용 논문·문서 RAG 시스템</option>
+                <option value="연구 데이터 수집·전처리·분석 자동화">연구 데이터 수집·전처리·분석 자동화</option>
+                <option value="산학협력·정부과제 MVP / 프로토타입 개발">산학협력·정부과제 MVP / 프로토타입 개발</option>
+                <option value="교수·연구진 대상 맞춤형 AI 활용 워크숍">교수·연구진 대상 맞춤형 AI 활용 워크숍</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="leadNotes">추가 문의 (선택)</label>
+              <textarea id="leadNotes" rows="2" placeholder="검토 중인 과제나 연구실 환경을 적어주시면 맞춤 안내를 함께 드립니다."></textarea>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#cbd5e1;margin:4px 0 14px;cursor:pointer;line-height:1.5;">
+              <input id="leadOptIn" type="checkbox" required style="width:auto;margin-top:3px;accent-color:#38bdf8;" />
+              <span>[필수] 굿라이프맨(GoodLifeMan)의 대학·연구실 AI 도입 자료 및 관련 안내 이메일 수신에 동의합니다. (메일 하단 링크로 언제든 즉시 수신거부 가능)</span>
+            </label>
+            <button type="submit" id="leadSubmitBtn" class="btn-primary" style="width: 100%;">AI 도입 가이드 이메일로 받기 →</button>
+            <div class="form-note" id="leadFormStatus">신청 즉시 접수되며, 수신동의 이력과 함께 안전하게 관리됩니다.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="container">
         <div class="contact-box">
