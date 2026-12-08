@@ -519,6 +519,24 @@
       font-size: 0.8rem;
       color: var(--text-muted);
     }
+    fieldset.field { border: none; padding: 0; margin: 0; min-width: 0; }
+    .field-label { display: block; font-size: 0.83rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; padding: 0; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .field .chip {
+      display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--line); background: rgba(7, 11, 20, 0.75); font-size: 0.9rem; font-weight: 500; color: #cbd5e1;
+    }
+    .field .chip input { width: auto; padding: 0; border: none; background: none; accent-color: var(--accent); margin: 0; }
+    .chip:has(input:checked) { border-color: var(--accent); background: rgba(59, 130, 246, 0.14); color: #fff; }
+    .consent-box { display: grid; gap: 8px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(7, 11, 20, 0.6); }
+    .consent-box summary { cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--accent-2); }
+    .consent-box ul { margin: 8px 0 2px 18px; font-size: 0.78rem; color: var(--text-muted); display: grid; gap: 3px; }
+    .optin-label { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #cbd5e1; cursor: pointer; line-height: 1.5; }
+    .optin-label input { width: auto; margin-top: 3px; accent-color: #38bdf8; }
+    .tag-req { color: var(--accent-2); font-weight: 800; }
+    .tag-opt { color: var(--text-muted); font-weight: 800; }
+    .hp { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    button[disabled] { opacity: 0.7; cursor: wait; }
 
     footer {
       padding: 36px 0 48px;
@@ -797,22 +815,31 @@
             </div>
           </div>
 
-          <form class="inquiry-form" id="uniLeadForm">
+          <form class="inquiry-form" id="uniLeadForm" data-lead-form data-page="index">
+            <fieldset class="field">
+              <legend class="field-label">소속 기관 유형</legend>
+              <div class="chip-group">
+                <label class="chip"><input type="radio" name="org_type" value="univ" required /> 4년제 대학교</label>
+                <label class="chip"><input type="radio" name="org_type" value="college" /> 전문대학</label>
+                <label class="chip"><input type="radio" name="org_type" value="research" /> 연구기관</label>
+                <label class="chip"><input type="radio" name="org_type" value="other" /> 기타</label>
+              </div>
+            </fieldset>
             <div class="field">
               <label for="leadName">성함 / 직함</label>
-              <input id="leadName" type="text" placeholder="예: 김OO 교수 / 이OO 연구원" required />
+              <input id="leadName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="예: 김OO 교수 / 이OO 연구원" required />
             </div>
             <div class="field">
               <label for="leadOrg">소속 대학 / 학과 / 연구실</label>
-              <input id="leadOrg" type="text" placeholder="예: OO대학교 컴퓨터공학과 AI연구실" required />
+              <input id="leadOrg" name="organization" type="text" maxlength="120" autocomplete="organization" placeholder="예: OO대학교 컴퓨터공학과 AI연구실" required />
             </div>
             <div class="field">
               <label for="leadEmail">자료 받으실 이메일</label>
-              <input id="leadEmail" type="email" placeholder="예: lab@university.ac.kr" required />
+              <input id="leadEmail" name="email" type="email" maxlength="120" autocomplete="email" placeholder="예: lab@university.ac.kr" required />
             </div>
             <div class="field">
               <label for="leadInterest">관심 주제</label>
-              <select id="leadInterest">
+              <select id="leadInterest" name="interest" required>
                 <option value="연구실 전용 논문·문서 RAG 시스템">연구실 전용 논문·문서 RAG 시스템</option>
                 <option value="연구 데이터 수집·전처리·분석 자동화">연구 데이터 수집·전처리·분석 자동화</option>
                 <option value="산학협력·정부과제 MVP / 프로토타입 개발">산학협력·정부과제 MVP / 프로토타입 개발</option>
@@ -821,14 +848,43 @@
             </div>
             <div class="field">
               <label for="leadNotes">추가 문의 (선택)</label>
-              <textarea id="leadNotes" rows="2" placeholder="검토 중인 과제나 연구실 환경을 적어주시면 맞춤 안내를 함께 드립니다."></textarea>
+              <textarea id="leadNotes" name="notes" rows="2" maxlength="1000" placeholder="검토 중인 과제나 연구실 환경을 적어주시면 맞춤 안내를 함께 드립니다."></textarea>
             </div>
-            <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#cbd5e1;margin:4px 0 14px;cursor:pointer;line-height:1.5;">
-              <input id="leadOptIn" type="checkbox" required style="width:auto;margin-top:3px;accent-color:#38bdf8;" />
-              <span>[필수] 굿라이프맨(GoodLifeMan)의 대학·연구실 AI 도입 자료 및 관련 안내 이메일 수신에 동의합니다. (메일 하단 링크로 언제든 즉시 수신거부 가능)</span>
-            </label>
+
+            <div class="hp" aria-hidden="true">
+              <label>웹사이트 <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <input type="hidden" name="utm_source" />
+            <input type="hidden" name="utm_medium" />
+            <input type="hidden" name="utm_campaign" />
+            <input type="hidden" name="utm_content" />
+            <input type="hidden" name="source_url" />
+            <input type="hidden" name="page" />
+
+            <div class="consent-box">
+              <details>
+                <summary>개인정보 수집·이용 안내 (펼쳐 보기)</summary>
+                <ul>
+                  <li>수집 항목: 성함·직함, 소속(기관 유형 포함), 이메일, 관심 분야, 메모(선택)</li>
+                  <li>자동 수집: 유입 경로(광고 캠페인 정보), 신청 페이지 주소</li>
+                  <li>이용 목적: 요청하신 도입 가이드 발송, 상담 회신</li>
+                  <li>보유 기간: 상담 종료 후 1년 또는 동의 철회 시 즉시 파기</li>
+                  <li>보관 위치: Google 시트·Gmail (Google LLC 클라우드)</li>
+                  <li>동의를 거부할 수 있으며, 거부 시 가이드 발송과 상담 회신이 어렵습니다.</li>
+                </ul>
+              </details>
+              <label class="optin-label">
+                <input type="checkbox" name="consent_privacy" required />
+                <span><span class="tag-req">[필수]</span> 위 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <label class="optin-label">
+                <input type="checkbox" name="consent_marketing" />
+                <span><span class="tag-opt">[선택]</span> 굿라이프맨의 AI 에이전트 활용 사례·설명회·견적 안내 등 광고성 정보를 이메일로 받겠습니다. (동의하지 않아도 자료는 받으실 수 있으며, 메일 하단 링크로 언제든 수신거부 가능)</span>
+              </label>
+            </div>
+
             <button type="submit" id="leadSubmitBtn" class="btn-primary" style="width: 100%;">AI 도입 가이드 이메일로 받기 →</button>
-            <div class="form-note" id="leadFormStatus">신청 즉시 접수되며, 수신동의 이력과 함께 안전하게 관리됩니다.</div>
+            <div class="form-note" id="leadFormStatus" data-lead-status role="status" aria-live="polite">신청 즉시 접수되며, 동의 이력과 함께 안전하게 관리됩니다.</div>
           </form>
         </div>
       </div>
@@ -938,48 +994,10 @@
       }
     }
 
-    // University & Lab AI Opt-in Lead Form
-    const LEAD_API_URL = 'https://discs-faces-pockets-passes.trycloudflare.com/api/leads/university-ai';
+    // University & Lab AI Opt-in Lead Form (전송은 assets/lead-form.js가 처리)
     const uniLeadForm = document.getElementById('uniLeadForm');
     if (uniLeadForm) {
-      uniLeadForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = document.getElementById('leadSubmitBtn');
-        const statusEl = document.getElementById('leadFormStatus');
-        const payload = {
-          name: document.getElementById('leadName').value.trim(),
-          organization: document.getElementById('leadOrg').value.trim(),
-          email: document.getElementById('leadEmail').value.trim(),
-          interest: document.getElementById('leadInterest').value,
-          notes: document.getElementById('leadNotes').value.trim(),
-          marketing_opt_in: document.getElementById('leadOptIn').checked,
-          source_url: window.location.href,
-        };
-        btn.disabled = true;
-        btn.textContent = '접수 중...';
-        statusEl.textContent = '신청 정보를 안전하게 전송하고 있습니다...';
-        try {
-          const res = await fetch(LEAD_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          const data = await res.json();
-          if (!res.ok || !data.ok) {
-            throw new Error(data.error || '접수에 실패했습니다.');
-          }
-          statusEl.style.color = '#38bdf8';
-          statusEl.textContent = data.message;
-          showToast('자료 신청이 완료되었습니다.');
-          uniLeadForm.reset();
-        } catch (err) {
-          statusEl.style.color = '#f87171';
-          statusEl.textContent = `일시적 오류(${err.message}). pjk8205088@gmail.com 또는 010-8642-5432로 연락 주시면 바로 보내드립니다.`;
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'AI 도입 가이드 이메일로 받기 →';
-        }
-      });
+      uniLeadForm.addEventListener('glm:lead-success', () => showToast('자료 신청이 완료되었습니다.'));
     }
 
     // Mailto inquiry
@@ -998,5 +1016,7 @@ ${detail}
       window.location.href = `mailto:pjk8205088@gmail.com?subject=${subject}&body=${body}`;
     });
   </script>
+  <script src="assets/lead-config.js"></script>
+  <script src="assets/lead-form.js"></script>
 </body>
 </html>

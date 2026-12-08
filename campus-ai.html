@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전문대학 · 일반대학 교수님 전용 AI 에이전트 도입 가이드 | 굿라이프맨(GoodLifeMan)</title>
+  <meta name="description" content="조교 없이 혼자 하던 강의 준비·학생 지도·사업 보고서. 교수님의 자료 폴더와 학과 양식에 맞춘 전용 AI 에이전트를 월 구독 없이 일회성으로 구축합니다. 무료 도입 가이드 신청." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="전문대학 · 일반대학 교수님 전용 AI 에이전트 | 굿라이프맨" />
+  <meta property="og:description" content="강의 준비·학생 지도·사업 보고서 초안을 교수님 양식에 맞춰. 월 구독 없는 일회성 구축. 무료 도입 가이드 신청." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0d1424;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.38);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --amber: #fbbf24;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.13), transparent 36%),
+                  radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.13), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-badge {
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid var(--border-accent);
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--text-soft); }
+    .nav-links a:hover { color: var(--accent); }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.28); transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(14, 165, 233, 0.4); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border);
+      transition: border-color .18s ease, background .18s ease; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--border-accent); background: rgba(56, 189, 248, 0.08); }
+
+    /* Hero */
+    .hero { padding: 78px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid var(--border-accent);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(29px, 4.2vw, 46px); font-weight: 900; line-height: 1.22; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .grad-text {
+      background: linear-gradient(90deg, #38bdf8, #a5b4fc, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { font-size: 16.5px; color: var(--text-soft); margin-bottom: 26px; max-width: 610px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-muted); }
+
+    .hero-card {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(11, 18, 34, 0.98));
+      border: 1px solid var(--border-accent); border-radius: 22px; padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .hero-card h3 { font-size: 15.5px; margin-bottom: 14px; color: var(--accent); }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .kpi-box {
+      padding: 15px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    }
+    .kpi-num { font-size: 24px; font-weight: 900; color: var(--emerald); line-height: 1.15; }
+    .kpi-label { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    .hero-quote {
+      padding: 14px 16px; border-radius: 14px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22); font-size: 13.5px; color: var(--text-soft);
+    }
+    .hero-quote strong { color: #fff; }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-head { margin-bottom: 34px; max-width: 760px; }
+    .section-label { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .section-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
+    .section-head p { color: var(--text-muted); font-size: 16px; }
+
+    /* Comparison: Existing AI vs Custom Agent */
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .diff-card {
+      border-radius: 20px; padding: 28px; border: 1px solid var(--border); background: var(--card);
+    }
+    .diff-card.old { border-color: rgba(251, 113, 133, 0.28); background: rgba(244, 63, 94, 0.04); }
+    .diff-card.new {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(155deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.08));
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.12);
+    }
+    .diff-tag {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px;
+    }
+    .diff-card.old .diff-tag { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .diff-card.new .diff-tag { background: rgba(56, 189, 248, 0.18); color: var(--accent); }
+    .diff-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .diff-list { list-style: none; display: grid; gap: 12px; font-size: 14.5px; color: var(--text-soft); }
+    .diff-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .diff-list strong { color: #fff; }
+
+    /* Interactive Day Simulator */
+    .sim-shell {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.98));
+      border: 1px solid var(--border-accent); border-radius: 24px; padding: 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    .sim-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .mode-switch {
+      display: inline-flex; background: rgba(7, 11, 20, 0.9); border: 1px solid var(--border);
+      border-radius: 14px; padding: 4px; gap: 4px;
+    }
+    .mode-btn {
+      padding: 10px 18px; border-radius: 10px; border: none; background: transparent;
+      color: var(--text-muted); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all .18s ease;
+    }
+    .mode-btn.active-after {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
+    }
+    .mode-btn.active-before {
+      background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+    .sim-summary { display: flex; flex-wrap: wrap; gap: 12px; }
+    .sim-pill {
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    }
+    .sim-pill.good { color: var(--emerald); border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.1); }
+    .sim-pill.bad { color: #fda4af; border-color: rgba(251, 113, 133, 0.35); background: rgba(244, 63, 94, 0.1); }
+
+    .sim-tabs {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 24px;
+    }
+    .time-tab {
+      padding: 11px 8px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02); color: var(--text-muted); cursor: pointer;
+      font-family: inherit; text-align: center; transition: all .18s ease;
+    }
+    .time-tab strong { display: block; font-size: 14px; color: var(--text); }
+    .time-tab span { display: block; font-size: 11.5px; margin-top: 2px; }
+    .time-tab.active {
+      border-color: var(--accent); background: rgba(56, 189, 248, 0.14);
+    }
+    .time-tab.active strong { color: var(--accent); }
+
+    .sim-stage {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: stretch;
+    }
+    .sim-detail {
+      padding: 24px; border-radius: 18px; background: rgba(7, 11, 20, 0.72); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .sim-time-badge {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+    .badge-after { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid var(--border-accent); }
+    .badge-before { background: rgba(244, 63, 94, 0.14); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+    .sim-detail h3 { font-size: 21px; font-weight: 800; line-height: 1.3; }
+    .sim-detail p { font-size: 15px; color: var(--text-soft); }
+    .sim-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sim-metric {
+      padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    }
+    .sim-metric .m-label { font-size: 12px; color: var(--text-muted); }
+    .sim-metric .m-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+
+    .sim-console {
+      padding: 22px; border-radius: 18px; background: #050912; border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .console-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; color: var(--text-muted); padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .console-log {
+      list-style: none; display: grid; gap: 10px; font-size: 13.5px; color: var(--text-soft);
+    }
+    .console-log li {
+      padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--accent);
+    }
+    .console-log.before-log li { border-left-color: var(--rose); }
+    .sim-nav {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 20px;
+    }
+
+    /* Reviews */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .review-card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+    .review-stars { color: var(--amber); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-quote { font-size: 15px; color: var(--text); line-height: 1.7; }
+    .review-highlight {
+      display: inline-block; margin-top: 12px; padding: 5px 11px; border-radius: 8px;
+      background: rgba(52, 211, 153, 0.12); color: var(--emerald); font-size: 12.5px; font-weight: 700;
+    }
+    .review-author {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 14px; border-top: 1px solid var(--border); font-size: 13.5px;
+    }
+    .review-author strong { color: #fff; display: block; }
+    .review-author span { color: var(--text-muted); font-size: 12.5px; }
+
+    /* Pricing / One-time Setup */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .price-card.featured {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(155deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.96));
+      box-shadow: 0 20px 44px rgba(14, 165, 233, 0.15);
+    }
+    .price-badge {
+      display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: rgba(56, 189, 248, 0.16); color: var(--accent);
+    }
+    .price-card h3 { font-size: 19px; font-weight: 800; margin-top: 8px; }
+    .price-main { font-size: 26px; font-weight: 900; color: var(--emerald); margin: 6px 0; }
+    .price-sub { font-size: 13px; color: var(--text-muted); }
+    .price-list { list-style: none; display: grid; gap: 9px; font-size: 14px; color: var(--text-soft); margin-top: 12px; }
+    .price-note {
+      margin-top: 20px; padding: 18px 22px; border-radius: 16px;
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.28);
+      font-size: 14.5px; color: var(--text-soft);
+    }
+    .price-note strong { color: #fff; }
+
+    /* Lead Form */
+    .contact-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(11, 18, 34, 0.98));
+      border: 1px solid var(--border-accent); border-radius: 24px; padding: 36px;
+    }
+    .direct-cards { display: grid; gap: 12px; margin-top: 22px; }
+    .direct-row {
+      padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    }
+    .direct-row .label { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
+    .direct-row .value { font-size: 15px; font-weight: 700; color: #fff; }
+    .inquiry-form { display: grid; gap: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-soft); margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      background: rgba(7, 11, 20, 0.85); border: 1px solid var(--border); color: #fff;
+      font-family: inherit; font-size: 14.5px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .optin-label {
+      display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-soft);
+      cursor: pointer; line-height: 1.5; margin: 2px 0 6px;
+    }
+    .optin-label input { width: auto; margin-top: 3px; accent-color: var(--accent); }
+    .form-note { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0 54px; color: var(--text-muted); font-size: 13.5px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .diff-grid, .sim-stage, .grid-2, .grid-3, .pricing-grid, .contact-box { grid-template-columns: 1fr; }
+      .sim-tabs { grid-template-columns: repeat(3, 1fr); }
+      .nav-links { display: none; }
+      .contact-box, .sim-shell { padding: 22px; }
+    }
+
+    /* ── campus-ai 전용 ── */
+    .example-tag {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(251, 191, 36, 0.14); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.38);
+      vertical-align: middle; margin-left: 8px; letter-spacing: 0;
+    }
+    .sim-disclaimer { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+    .use-list { list-style: none; display: grid; gap: 9px; font-size: 14px; color: var(--text-soft); }
+    .use-list li {
+      display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    }
+    .hero-card-note { font-size: 12.5px; color: var(--text-muted); margin-top: 12px; }
+
+    .target-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px;
+    }
+    .target-card.college { border-color: rgba(52, 211, 153, 0.35); }
+    .target-card.univ { border-color: rgba(129, 140, 248, 0.4); }
+    .target-tag { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+    .college .target-tag { background: rgba(52, 211, 153, 0.14); color: var(--emerald); }
+    .univ .target-tag { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; }
+    .target-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 12px; }
+    .pain-list { list-style: none; display: grid; gap: 9px; font-size: 14.5px; color: var(--text-soft); }
+    .pain-list li::before { content: '✓ '; color: var(--accent); font-weight: 800; }
+
+    .faq-list { display: grid; gap: 12px; max-width: 860px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+    .faq-item[open] { border-color: var(--border-accent); }
+    .faq-item summary {
+      cursor: pointer; padding: 18px 20px; font-weight: 700; font-size: 15.5px; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; color: var(--accent); font-size: 20px; font-weight: 800; }
+    .faq-item[open] summary::after { content: '–'; }
+    .faq-item p { padding: 0 20px 18px; color: var(--text-soft); font-size: 14.5px; }
+
+    .steps { list-style: none; display: grid; gap: 10px; margin-top: 22px; counter-reset: step; }
+    .steps li {
+      counter-increment: step; display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      font-size: 14px; color: var(--text-soft);
+    }
+    .steps li::before {
+      content: counter(step); flex: 0 0 24px; height: 24px; border-radius: 999px; display: grid; place-items: center;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent); font-weight: 800; font-size: 13px;
+    }
+    .steps strong { color: #fff; }
+
+    fieldset.field { border: none; padding: 0; margin: 0; min-width: 0; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-soft); margin-bottom: 6px; padding: 0; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 12px; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(7, 11, 20, 0.85); font-size: 14px; color: var(--text-soft);
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .field .chip input { width: auto; padding: 0; border: none; background: none; accent-color: var(--accent); margin: 0; }
+    .chip:has(input:checked) { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); color: #fff; }
+    .consent-box {
+      display: grid; gap: 8px; padding: 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: rgba(7, 11, 20, 0.6);
+    }
+    .consent-box summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
+    .consent-box ul { margin: 8px 0 2px 18px; font-size: 12.5px; color: var(--text-muted); display: grid; gap: 3px; }
+    .consent-box .optin-label { margin: 0; }
+    .tag-req { color: var(--accent); font-weight: 800; }
+    .tag-opt { color: var(--text-muted); font-weight: 800; }
+    .hp { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    button[disabled] { opacity: 0.7; cursor: wait; }
+    body { word-break: keep-all; overflow-wrap: break-word; }
+    .brand, header .btn-primary { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .brand-badge { display: none; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        굿라이프맨 <span class="brand-badge">전문대 · 일반대 교수 AI 에이전트</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#diff">기존 AI와 차이점</a>
+        <a href="#simulator">하루 일과 예시</a>
+        <a href="#pricing">일회성 구축 비용</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="index.html">전체 소개 ↗</a>
+      </nav>
+      <a href="#apply" class="btn-primary" style="padding: 9px 16px; font-size: 14px;">무료 가이드 받기</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">🎓 전문대학 · 일반대학 교수님 전용</div>
+          <h1>
+            조교 없이 혼자 하던 강의 준비·학생 지도·보고서,<br />
+            <span class="grad-text">우리 학과 양식에 맞춘 AI 에이전트가 초안을 먼저 만듭니다</span>
+          </h1>
+          <p class="hero-sub">
+            범용 챗봇에 매번 설명하고 복사·붙여넣기 하는 방식이 아닙니다. 굿라이프맨이 교수님의
+            <strong>강의 자료 폴더 · 학과·사업단 서식 · 반복 업무 흐름</strong>에 맞춰 전용 AI 에이전트를
+            <strong>월 구독 없이 일회성으로</strong> 설치·구축해 드립니다.
+          </p>
+          <div class="hero-cta">
+            <a href="#apply" class="btn-primary">무료 도입 가이드 받기 →</a>
+            <a href="#simulator" class="btn-ghost">하루 일과 예시 보기</a>
+          </div>
+          <div class="hero-proof">
+            <span>✓ 수업·학생 지도·행정 부담이 큰 교육 현장 맞춤</span>
+            <span>✓ 월 의무 구독료 없는 일회성 구축</span>
+            <span>✓ 삼성전기·도요타 그룹 10년+ 엔지니어 직접 설계</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>이런 업무부터 맡길 수 있습니다</h3>
+          <ul class="use-list">
+            <li>📚 <span>강의계획서 · 주차별 강의안 · 퀴즈와 평가 루브릭 초안</span></li>
+            <li>🧾 <span>재정지원사업(RISE 등) · 산학협력 성과 보고서 표 정리</span></li>
+            <li>🗂️ <span>교육과정(NCS 기반 포함) 문서 · 학과 평가·인증 자료 취합</span></li>
+            <li>💬 <span>학생 상담 · 취업 · 현장실습 기록 요약과 서류 체크리스트</span></li>
+            <li>📨 <span>학과 공지 · 문의 메일 분류와 답장 초안</span></li>
+          </ul>
+          <p class="hero-card-note">※ 실제 구축 범위는 무료 업무 진단에서 교수님과 함께 정합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARGET -->
+    <section id="target" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Who It's For</div>
+          <h2>이런 교수님께 맞습니다</h2>
+          <p>강의와 학생 지도, 행정과 사업 보고를 한 사람이 감당해야 하는 교육 현장을 기준으로 설계했습니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="target-card college">
+            <span class="target-tag">전문대학</span>
+            <h3>수업 · 실습 · 취업 지도가 하루를 채우는 교수님</h3>
+            <ul class="pain-list">
+              <li>수업 시수가 많아 강의·실습 자료를 손볼 시간이 늘 부족하다</li>
+              <li>현장실습·취업 지도와 학생 상담 기록이 계속 쌓인다</li>
+              <li>교육과정 문서와 학과 평가 자료를 매번 새로 정리한다</li>
+              <li>혁신지원사업 등 재정지원사업 성과 보고가 학기마다 돌아온다</li>
+            </ul>
+          </div>
+          <div class="target-card univ">
+            <span class="target-tag">일반대학</span>
+            <h3>강의와 연구, 행정을 혼자 병행하는 교수님</h3>
+            <ul class="pain-list">
+              <li>대학원생·조교 없이 강의 준비와 연구를 혼자 한다</li>
+              <li>지역 연계 사업(RISE 등)·연구과제 보고서가 부담된다</li>
+              <li>학생 지도·입시 홍보·학과 행정까지 겸하고 있다</li>
+              <li>논문·자료 정리를 미루다 방학에 몰아서 처리한다</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFFERENCE VS EXISTING AI -->
+    <section id="diff">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Why Custom AI Agent?</div>
+          <h2>기존 AI 서비스(ChatGPT · Claude 등)와 무엇이 다른가요?</h2>
+          <p>대화창에서 질문하는 범용 AI와, 교수님의 실제 폴더·양식·업무 순서에 연결되어 일하는 <strong>전용 AI 에이전트</strong>는 구조부터 다릅니다.</p>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card old">
+            <span class="diff-tag">기존 범용 웹 AI 서비스</span>
+            <h3>사람이 매번 설명하고 복사·붙여넣기</h3>
+            <ul class="diff-list">
+              <li>❌ <strong>매번 같은 설명 반복:</strong> 새 대화마다 과목, 학생 수준, 학과 양식을 다시 알려줘야 합니다.</li>
+              <li>❌ <strong>파일·양식 단절:</strong> 강의 자료와 엑셀을 일일이 올리고, 결과를 학과 한글·엑셀 서식에 다시 옮겨야 합니다.</li>
+              <li>❌ <strong>민감 자료 부담:</strong> 학생 정보나 내부 문서를 외부 공용 서비스에 올리기 조심스럽습니다.</li>
+              <li>❌ <strong>단발성 답변:</strong> 질문 하나에 답할 뿐, 메일 정리 → 자료 보완 → 보고서 초안으로 이어지지 않습니다.</li>
+            </ul>
+          </div>
+          <div class="diff-card new">
+            <span class="diff-tag">굿라이프맨 전용 AI 에이전트 구축</span>
+            <h3>교수님 환경에 맞춰 설치해 두고 바로 실행</h3>
+            <ul class="diff-list">
+              <li>✅ <strong>내 자료 폴더 연동:</strong> 지난 학기 강의안, 평가 자료, 과거 보고서를 근거로 초안을 만듭니다.</li>
+              <li>✅ <strong>학과·사업단 서식 그대로:</strong> 실제로 제출하는 한글·워드·엑셀 양식에 맞춰 결과를 채웁니다.</li>
+              <li>✅ <strong>보안 우선 설계:</strong> 기관 지침을 먼저 확인하고, 민감 자료는 로컬·프라이빗 구성으로 처리하도록 설계합니다.</li>
+              <li>✅ <strong>업무 흐름 자동 실행:</strong> 아침 메일 브리핑부터 강의 자료 보완, 보고서 초안까지 순서대로 처리합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DAILY SIMULATION (EXAMPLE) -->
+    <section id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Example Day Simulation</div>
+          <h2>교수님의 하루, 도입 전과 후 <span class="example-tag">예시 시나리오</span></h2>
+          <p><strong>도입 후 / 도입 전</strong>을 전환하고 시간대를 눌러 보세요. 전용 AI 에이전트가 어느 단계에서 초안을 먼저 만들어 두는지 보여드립니다.</p>
+          <p class="sim-disclaimer">※ 이해를 돕기 위한 예시입니다. 실제 소요 시간과 자동화 범위는 학과·업무 환경에 따라 다르며, 무료 업무 진단에서 함께 정합니다.</p>
+        </div>
+
+        <div class="sim-shell">
+          <div class="sim-top">
+            <div class="mode-switch">
+              <button type="button" id="btnAfter" class="mode-btn active-after">✅ AI 에이전트 도입 후</button>
+              <button type="button" id="btnBefore" class="mode-btn">❌ 도입 전 (기존 하루)</button>
+            </div>
+            <div class="sim-summary" id="simSummary"></div>
+          </div>
+
+          <div class="sim-tabs" id="simTabs"></div>
+
+          <div class="sim-stage">
+            <div class="sim-detail">
+              <div>
+                <div class="sim-time-badge badge-after" id="simBadge"></div>
+                <h3 id="simTitle" style="margin: 12px 0 10px;"></h3>
+                <p id="simDesc"></p>
+              </div>
+              <div class="sim-metrics">
+                <div class="sim-metric">
+                  <div class="m-label">소요 시간(예시)</div>
+                  <div class="m-val" id="simDuration"></div>
+                </div>
+                <div class="sim-metric">
+                  <div class="m-label">교수님 역할</div>
+                  <div class="m-val" id="simRole"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-console">
+              <div class="console-head">
+                <span id="consoleTitle"></span>
+                <span id="consoleStatus"></span>
+              </div>
+              <ul class="console-log" id="consoleLog"></ul>
+            </div>
+          </div>
+
+          <div class="sim-nav">
+            <button type="button" class="btn-ghost" id="prevStep">← 이전 시간대</button>
+            <span id="stepIndicator" style="font-size: 13.5px; color: var(--text-muted);">1 / 6</span>
+            <button type="button" class="btn-ghost" id="nextStep">다음 시간대 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING: ONE-TIME SETUP -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">One-time Setup</div>
+          <h2>월 구독 없는 일회성 설치 · 구축 비용 구조</h2>
+          <p>매달 나가는 구독료 대신 <strong>일회성 설치·구축 비용</strong>으로 교수님·학과 전용 AI 에이전트를 갖추세요. 견적은 업무 범위를 확인한 뒤 투명하게 안내드립니다.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="price-badge">교수 1인</span>
+              <h3>스타터</h3>
+              <div class="price-main">일회성 설치 구축</div>
+              <div class="price-sub">가장 부담되는 업무 1~2개부터</div>
+              <ul class="price-list">
+                <li>✓ 핵심 업무 에이전트 1~2종 맞춤 구축</li>
+                <li>✓ 강의안·평가 자료 또는 보고서 초안 자동화</li>
+                <li>✓ 내 PC·클라우드 폴더 연동 및 1:1 사용 안내</li>
+                <li>✓ 구축 후 1개월 무상 안정화 지원</li>
+              </ul>
+            </div>
+            <a href="#apply" class="btn-ghost" style="width: 100%;">맞춤 견적 문의 →</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="price-badge">학과 · 연구실</span>
+              <h3>프로</h3>
+              <div class="price-main">일회성 턴키 구축</div>
+              <div class="price-sub">강의 · 학생 지도 · 보고서 · 메일 통합</div>
+              <ul class="price-list">
+                <li>✓ 강의·보고서·메일 업무 통합 에이전트</li>
+                <li>✓ 학과·사업단 한글/워드/엑셀 양식 템플릿 연동</li>
+                <li>✓ 하루 일과 자동 브리핑 및 워크플로우 세팅</li>
+                <li>✓ 구축 후 2개월 유지보수 및 튜닝 지원</li>
+              </ul>
+            </div>
+            <a href="#apply" class="btn-primary" style="width: 100%;">도입 가이드 · 견적 받기 →</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="price-badge">학과 공동 · 사업단 · 기관</span>
+              <h3>엔터프라이즈</h3>
+              <div class="price-main">기관 맞춤 일회성 구축</div>
+              <div class="price-sub">여러 교원 공동 사용 · 보안 요건 대응</div>
+              <ul class="price-list">
+                <li>✓ 다수 교원 계정·권한 분리</li>
+                <li>✓ 학과 규정·양식·FAQ 공용 지식 DB</li>
+                <li>✓ 내부망 등 기관 보안 요건 대응 설계</li>
+                <li>✓ 견적서·세금계산서·과업지시서 서류 지원</li>
+              </ul>
+            </div>
+            <a href="#apply" class="btn-ghost" style="width: 100%;">기관 도입 상담 →</a>
+          </div>
+        </div>
+
+        <div class="price-note">
+          💡 <strong>월 유지 비용은 어떻게 되나요?</strong> 구축 완료 후 굿라이프맨에 매달 내시는 의무 구독료는 없습니다. 사용하시는 AI 모델 API 실비(보통 개인 기준 월 수만 원~10만 원대)만 직접 결제해 쓰시면 되며, 원하실 때만 선택적으로 기능 추가·고도화를 요청하실 수 있습니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">FAQ</div>
+          <h2>도입 전에 자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>AI를 잘 몰라도 쓸 수 있나요?</summary>
+            <p>교수님이 이미 하시는 업무 순서에 맞춰 폴더·버튼 단위로 세팅하고, 설치 후 1:1 사용 안내를 드립니다. 스타터 기준 구축 후 1개월 동안 안정화를 지원합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>학생 개인정보나 내부 자료가 들어간 문서도 괜찮나요?</summary>
+            <p>상담 단계에서 소속 기관의 개인정보·보안 지침을 먼저 확인합니다. 민감한 자료는 외부 공용 서비스로 보내지 않도록 로컬·프라이빗 구성이나 마스킹 방식으로 설계하고, 처리 범위를 교수님과 함께 정합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>학과 예산·사업비·연구비로 집행할 수 있나요?</summary>
+            <p>집행 가능 여부는 소속 기관과 사업별 규정에 따라 다르므로 산학협력단이나 사업단에 먼저 확인해 주세요. 견적서·세금계산서·과업지시서 등 필요한 서류는 준비해 드립니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>매달 내는 비용이 있나요?</summary>
+            <p>굿라이프맨에 내는 월 의무 구독료는 없습니다. 사용하시는 AI 모델의 API 실비만 직접 결제하시면 되고, 기능 추가는 원하실 때만 별도로 요청하실 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>ChatGPT를 이미 쓰고 있는데 무엇이 달라지나요?</summary>
+            <p>대화창에 매번 설명하고 결과를 양식에 다시 옮기는 과정이 줄어듭니다. 에이전트가 교수님의 자료 폴더와 학과 서식을 알고 있어, 정해 둔 순서대로 초안을 만들어 두고 교수님은 검토와 결정에 집중합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>신청하면 어떻게 진행되나요?</summary>
+            <p>신청 즉시 입력하신 이메일로 도입 가이드를 보내드립니다. 상담을 원하시면 30분 비대면 업무 진단 → 맞춤 설계안·견적 → 설치·연동 → 사용 안내 순서로 진행합니다. 가이드만 받아 보셔도 괜찮습니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLY / LEAD FORM -->
+    <section id="apply">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section-label">Free Adoption Guide</div>
+            <h2 style="font-size: clamp(24px, 3vw, 32px); line-height: 1.3; margin-bottom: 14px;">
+              전문대학 · 일반대학 교수님<br />무료 도입 가이드 &amp; 맞춤 견적 신청
+            </h2>
+            <p style="color: var(--text-soft); font-size: 15px;">
+              양식을 작성해 주시면 입력하신 이메일로 <strong>업무 자동화 도입 가이드와 일회성 구축 비용 안내</strong>를 보내드립니다.
+              상담을 원하시면 박정균 대표가 직접 연락드립니다.
+            </p>
+            <ol class="steps">
+              <li><span><strong>신청 즉시</strong> 도입 가이드 이메일 발송</span></li>
+              <li><span>원하시면 <strong>30분 비대면 업무 진단</strong></span></li>
+              <li><span><strong>맞춤 설계안 · 견적</strong> 안내</span></li>
+              <li><span><strong>설치 · 연동 · 사용 안내</strong> 후 안정화 지원</span></li>
+            </ol>
+            <div class="direct-cards">
+              <div class="direct-row">
+                <div class="label">전화 · 문자 직통 상담</div>
+                <div class="value"><a href="tel:01086425432">010-8642-5432</a></div>
+              </div>
+              <div class="direct-row">
+                <div class="label">이메일 문의</div>
+                <div class="value"><a href="mailto:pjk8205088@gmail.com">pjk8205088@gmail.com</a></div>
+              </div>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="campusLeadForm" data-lead-form data-page="campus-ai">
+            <fieldset class="field">
+              <legend class="field-label">소속 기관 유형</legend>
+              <div class="chip-group">
+                <label class="chip"><input type="radio" name="org_type" value="college" required /> 전문대학</label>
+                <label class="chip"><input type="radio" name="org_type" value="univ" /> 4년제 대학교</label>
+                <label class="chip"><input type="radio" name="org_type" value="other" /> 기타 기관</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="leadName">성함 / 직함</label>
+              <input id="leadName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="예: 김OO 교수" required />
+            </div>
+            <div class="field">
+              <label for="leadOrg">소속 대학 / 학과</label>
+              <input id="leadOrg" name="organization" type="text" maxlength="120" autocomplete="organization" placeholder="예: OO대학교 OO학과 / OO대학 OO과" required />
+            </div>
+            <div class="field">
+              <label for="leadEmail">도입 가이드 받으실 이메일</label>
+              <input id="leadEmail" name="email" type="email" maxlength="120" autocomplete="email" placeholder="예: name@college.ac.kr" required />
+            </div>
+            <div class="field">
+              <label for="leadInterest">가장 먼저 자동화하고 싶은 영역</label>
+              <select id="leadInterest" name="interest" required>
+                <option value="강의안·수업자료·평가(루브릭) 자동화">강의안 · 수업자료 · 평가(루브릭) 자동화</option>
+                <option value="재정지원사업·산학협력·학과 평가 보고서 자동화">재정지원사업 · 산학협력 · 학과 평가 보고서 자동화</option>
+                <option value="학생 상담·취업·현장실습 기록 정리">학생 상담 · 취업 · 현장실습 기록 정리</option>
+                <option value="하루 일과 통합 AI 에이전트 일회성 턴키 구축">하루 일과 통합 AI 에이전트 일회성 턴키 구축</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="leadNotes">현재 가장 부담되는 업무 또는 예산 범위 (선택)</label>
+              <textarea id="leadNotes" name="notes" rows="2" maxlength="1000" placeholder="예: 주 18시간 수업, 사업 성과보고서, 현장실습 서류 정리 등"></textarea>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label>웹사이트 <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <input type="hidden" name="utm_source" />
+            <input type="hidden" name="utm_medium" />
+            <input type="hidden" name="utm_campaign" />
+            <input type="hidden" name="utm_content" />
+            <input type="hidden" name="source_url" />
+            <input type="hidden" name="page" />
+
+            <div class="consent-box">
+              <details>
+                <summary>개인정보 수집·이용 안내 (펼쳐 보기)</summary>
+                <ul>
+                  <li>수집 항목: 성함·직함, 소속(기관 유형 포함), 이메일, 관심 분야, 메모(선택)</li>
+                  <li>자동 수집: 유입 경로(광고 캠페인 정보), 신청 페이지 주소</li>
+                  <li>이용 목적: 요청하신 도입 가이드 발송, 상담 회신</li>
+                  <li>보유 기간: 상담 종료 후 1년 또는 동의 철회 시 즉시 파기</li>
+                  <li>보관 위치: Google 시트·Gmail (Google LLC 클라우드)</li>
+                  <li>동의를 거부할 수 있으며, 거부 시 가이드 발송과 상담 회신이 어렵습니다.</li>
+                </ul>
+              </details>
+              <label class="optin-label">
+                <input type="checkbox" name="consent_privacy" required />
+                <span><span class="tag-req">[필수]</span> 위 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <label class="optin-label">
+                <input type="checkbox" name="consent_marketing" />
+                <span><span class="tag-opt">[선택]</span> 굿라이프맨의 AI 에이전트 활용 사례·설명회·견적 안내 등 광고성 정보를 이메일로 받겠습니다. (동의하지 않아도 가이드는 받으실 수 있으며, 메일 하단 링크로 언제든 수신거부 가능)</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%;">무료 도입 가이드 받기 →</button>
+            <div class="form-note" data-lead-status role="status" aria-live="polite">신청 후 입력하신 이메일로 도입 가이드를 보내드립니다.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>굿라이프맨(GoodLifeMan)</strong> · 대표 박정균 | 010-8642-5432 | pjk8205088@gmail.com</div>
+      <div><a href="index.html" style="color: var(--accent);">굿라이프맨 메인 소개 페이지 보기 →</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/lead-config.js"></script>
+  <script src="assets/lead-form.js"></script>
+  <script>
+    const scheduleData = [
+      {
+        time: '08:30', short: '메일 · 공지',
+        after: {
+          badge: '08:30 · 학과 공지·학생 문의 메일 브리핑',
+          title: '밤사이 쌓인 메일을 우선순위별로 정리하고 답장 초안까지',
+          desc: '학과·사업단 공지, 학생 문의, 외부 협력 메일을 에이전트가 긴급도별로 나누고 자주 오는 질문에는 답장 초안을 준비합니다. 교수님은 확인하고 보내기만 합니다.',
+          duration: '약 10분 검토', role: '우선순위 결정 · 발송 승인',
+          logs: ['수신 메일 분류: 긴급 · 오늘 처리 · 참고', '수강·출결·과제 관련 반복 문의 답장 초안 준비', '오늘 회의·수업 일정과 준비물 3줄 브리핑']
+        },
+        before: {
+          badge: '08:30 · 출근하자마자 메일함 정리',
+          title: '공지·문의 메일을 하나씩 열어 읽고 답하다 오전이 지나감',
+          desc: '학과 행정 요청과 학생 문의, 사업단 공지가 뒤섞여 중요한 메일을 놓칠까 봐 전부 직접 확인합니다.',
+          duration: '1시간 안팎', role: '모든 메일 직접 확인·작성',
+          logs: ['미확인 메일 수십 통 직접 열람', '비슷한 학생 문의에 매번 새로 답장 작성', '회의 자료를 메일 첨부에서 다시 찾기']
+        }
+      },
+      {
+        time: '10:00', short: '연강 · 실습',
+        after: {
+          badge: '10:00 · 연강 전 강의안·실습 자료 보완',
+          title: '지난 학기 강의안에 최신 사례·퀴즈·평가표를 붙여 두기',
+          desc: '에이전트가 기존 슬라이드와 실습 지시서를 읽고 최신 사례, 퀴즈 문항, 실습 평가 루브릭 초안을 만들어 둡니다. 교수님은 수업 흐름만 다듬습니다.',
+          duration: '약 20분 검토', role: '수업 흐름 · 강조점 조정',
+          logs: ['기존 강의안·실습 지시서에서 보완할 부분 표시', '주차별 퀴즈 문항과 채점 기준표(루브릭) 초안', '실습 준비물·안전 수칙 체크리스트 생성']
+        },
+        before: {
+          badge: '10:00 · 쉬는 시간 없이 자료 수정',
+          title: '연강 사이사이 슬라이드와 실습 자료를 직접 고침',
+          desc: '매 학기 같은 과목을 조금씩 바꾸는 작업이 반복되고, 수업 직전까지 자료를 손보느라 쉴 틈이 없습니다.',
+          duration: '1~2시간', role: '자료 검색·편집·출제 전담',
+          logs: ['작년 파일을 열어 사례·통계 직접 교체', '퀴즈·평가 기준을 문서로 새로 작성', '수업 직전 업로드, 쉬는 시간 없음']
+        }
+      },
+      {
+        time: '13:00', short: '학생 지도',
+        after: {
+          badge: '13:00 · 학생 상담·취업·현장실습 지도',
+          title: '상담 메모를 학생별 기록과 다음 할 일로 정리',
+          desc: '상담 후 남긴 짧은 메모를 학과 상담 기록 양식에 맞춰 정리하고, 취업·현장실습 서류 체크리스트를 만들어 둡니다. 학생 개인정보는 기관 지침에 맞는 방식으로 처리하도록 설계합니다.',
+          duration: '학생당 몇 분 정리', role: '상담 자체에 집중',
+          logs: ['상담 메모 → 학과 상담 기록 양식으로 정리', '현장실습·취업 서류 누락 항목 체크리스트', '다음 상담 일정·후속 안내 초안']
+        },
+        before: {
+          badge: '13:00 · 상담 후 기록은 뒤로',
+          title: '상담은 했는데 기록·서류 정리는 계속 밀림',
+          desc: '상담 내용을 양식에 옮기고 학생별 서류를 확인하는 일이 쌓여, 결국 저녁이나 주말에 몰아서 처리합니다.',
+          duration: '하루 1시간+', role: '기록·서류 확인 직접 처리',
+          logs: ['상담 내용을 기억에 의존해 뒤늦게 작성', '현장실습 서류 누락을 마감 직전 발견', '학생별 진행 상황이 파일마다 흩어짐']
+        }
+      },
+      {
+        time: '15:00', short: '사업 보고서',
+        after: {
+          badge: '15:00 · 재정지원사업·학과 평가 보고서',
+          title: '성과지표 표와 증빙 목록을 서식에 맞춰 먼저 채워 두기',
+          desc: '사업단·대학 서식(한글·엑셀)에 맞춰 학기 실적과 성과지표를 표로 정리하고, 빠진 증빙만 목록으로 알려줍니다.',
+          duration: '약 30분 검토', role: '수치 확인 · 최종 판단',
+          logs: ['학기 실적 → 성과지표 표 정리', '누락 증빙 목록과 제출 마감일 알림', '보고서 요약본(1페이지) 초안']
+        },
+        before: {
+          badge: '15:00 · 서식 맞추기와 복사·붙여넣기',
+          title: '작년 보고서와 올해 자료를 대조하며 직접 옮겨 적기',
+          desc: '매번 조금씩 바뀌는 사업 보고 서식과 학과 평가 자료를 직접 채우느라 오후가 통째로 사라집니다.',
+          duration: '2시간+', role: '복사·붙여넣기·서식 맞춤 전담',
+          logs: ['작년 보고서와 엑셀을 번갈아 보며 수동 입력', '표 서식 깨짐 수정에 시간 소모', '증빙 누락을 뒤늦게 발견해 재작업']
+        }
+      },
+      {
+        time: '16:30', short: '교육과정 · 홍보',
+        after: {
+          badge: '16:30 · 교육과정 개편·학과 홍보 자료',
+          title: '교육과정 문서와 학과 홍보 자료 초안을 한 번에',
+          desc: '교과목 개편안과 수업 계획 문서(NCS 기반 과목 포함), 입시·학과 홍보용 소개 문안과 카드뉴스 문구 초안을 만들어 둡니다.',
+          duration: '약 20분 검토', role: '방향 결정 · 문안 확정',
+          logs: ['교과목 개편안 표·설명 초안', '학과 소개·입시 홍보 문안 3가지 버전', '입시 설명회 발표 자료 목차 초안']
+        },
+        before: {
+          badge: '16:30 · 또 하나의 문서 작업',
+          title: '교육과정 문서와 홍보 자료까지 직접 작성',
+          desc: '교육과정 개편, 입시 홍보, 학과 행사 자료가 한꺼번에 몰려 본업인 수업 준비와 연구가 뒤로 밀립니다.',
+          duration: '1시간 30분+', role: '기획·작성·편집 전담',
+          logs: ['과목별 계획서를 하나씩 수정', '홍보 문안을 처음부터 작성', '퇴근 시간 이후로 작업 이월']
+        }
+      },
+      {
+        time: '18:30', short: '퇴근',
+        after: {
+          badge: '18:30 · 내일 준비는 예약해 두고 퇴근',
+          title: '내일 브리핑을 걸어 두고 노트북을 덮기',
+          desc: '내일 아침 메일 브리핑과 마감 알림은 예약해 두고 퇴근합니다. 남은 일은 우선순위가 정리된 목록으로 내일 아침에 다시 보입니다.',
+          duration: '저녁 시간 확보', role: '휴식 · 다음 날 우선순위 확인',
+          logs: ['내일 08:30 브리핑 예약', '이번 주 마감 일정 정리', '긴급 알림 외 업무 알림 보류']
+        },
+        before: {
+          badge: '21:00 · 밀린 문서는 밤과 주말로',
+          title: '낮에 못 한 강의 준비·보고서를 밤과 주말에 처리',
+          desc: '행정과 문서 작업에 밀린 본업을 저녁과 주말에 몰아서 하는 일이 반복됩니다.',
+          duration: '저녁·주말 근무', role: '혼자 모든 마감 처리',
+          logs: ['저녁에 보고서·강의안 마무리', '주말에 다음 주 수업 자료 준비', '연구 시간 확보 어려움']
+        }
+      }
+    ];
+
+    let currentMode = 'after';
+    let currentIndex = 0;
+    const $ = (id) => document.getElementById(id);
+
+    function renderTabs() {
+      const tabs = $('simTabs');
+      tabs.textContent = '';
+      scheduleData.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'time-tab' + (idx === currentIndex ? ' active' : '');
+        const strong = document.createElement('strong');
+        strong.textContent = item.time;
+        const span = document.createElement('span');
+        span.textContent = item.short;
+        b.append(strong, span);
+        b.addEventListener('click', () => { currentIndex = idx; renderSimulator(); });
+        tabs.appendChild(b);
+      });
+    }
+
+    function pill(text, cls) {
+      const s = document.createElement('span');
+      s.className = 'sim-pill ' + cls;
+      s.textContent = text;
+      return s;
+    }
+
+    function renderSimulator() {
+      renderTabs();
+      const slot = scheduleData[currentIndex][currentMode];
+      const isAfter = currentMode === 'after';
+      $('btnAfter').className = 'mode-btn' + (isAfter ? ' active-after' : '');
+      $('btnBefore').className = 'mode-btn' + (!isAfter ? ' active-before' : '');
+      const summary = $('simSummary');
+      summary.textContent = '';
+      if (isAfter) summary.append(pill('AI가 초안 · 교수님은 검토와 결정', 'good'), pill('반복 문서 작업을 낮 시간 안에', 'good'));
+      else summary.append(pill('모든 초안 직접 작성', 'bad'), pill('밀린 문서는 밤 · 주말로', 'bad'));
+
+      $('simBadge').className = 'sim-time-badge ' + (isAfter ? 'badge-after' : 'badge-before');
+      $('simBadge').textContent = slot.badge;
+      $('simTitle').textContent = slot.title;
+      $('simDesc').textContent = slot.desc;
+      $('simDuration').textContent = slot.duration;
+      $('simDuration').style.color = isAfter ? 'var(--emerald)' : '#fda4af';
+      $('simRole').textContent = slot.role;
+      $('consoleTitle').textContent = isAfter ? '🤖 AI 에이전트 실행 로그 (예시)' : '⚠️ 기존 수동 업무 병목 (예시)';
+      $('consoleStatus').textContent = isAfter ? '● 초안 준비 완료' : '● 수동 처리 지연';
+      $('consoleStatus').style.color = isAfter ? 'var(--emerald)' : '#fda4af';
+      const log = $('consoleLog');
+      log.className = 'console-log' + (isAfter ? '' : ' before-log');
+      log.textContent = '';
+      slot.logs.forEach((line) => { const li = document.createElement('li'); li.textContent = line; log.appendChild(li); });
+      $('stepIndicator').textContent = `${currentIndex + 1} / ${scheduleData.length}`;
+    }
+
+    $('btnAfter').addEventListener('click', () => { currentMode = 'after'; renderSimulator(); });
+    $('btnBefore').addEventListener('click', () => { currentMode = 'before'; renderSimulator(); });
+    $('prevStep').addEventListener('click', () => { currentIndex = (currentIndex - 1 + scheduleData.length) % scheduleData.length; renderSimulator(); });
+    $('nextStep').addEventListener('click', () => { currentIndex = (currentIndex + 1) % scheduleData.length; renderSimulator(); });
+    renderSimulator();
+  </script>
+</body>
+</html>
